@@ -92,4 +92,14 @@ body[data-view=dashboard] .decision-primary{display:grid!important;grid-template
  .bx-learning>div{grid-template-columns:1fr}
  body[data-view=dashboard] .decision-primary{grid-template-columns:minmax(0,1fr)!important}
 }
+@media(max-width:767px){
+ .bx-command-identity h1{font-size:24px;margin-top:5px}
+ .bx-countdown{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:7px;margin-top:11px;padding:10px 11px;border-radius:12px}
+ .bx-countdown-top{grid-column:1;grid-row:1 / span 2;display:flex;min-width:82px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding-right:10px;border-right:1px solid var(--line)}
+ .bx-countdown-top small{font-size:7px;letter-spacing:1px}.bx-countdown-top strong{font-size:18px;margin:0}.bx-countdown-top>span{max-width:none;padding:3px 6px;font-size:7px;letter-spacing:.25px}
+ .bx-countdown-units{grid-column:2;grid-row:1;gap:2px;margin:0}
+ .bx-countdown-units>div{padding:4px 1px;border-radius:7px;background:transparent}
+ .bx-countdown-units strong{font-size:20px}.bx-countdown-units span{margin-top:3px;font-size:6px;letter-spacing:.35px}
+ .bx-countdown>p{grid-column:2;grid-row:2;margin:0;text-align:left;font-size:8px;line-height:1.25}
+}
 @media(max-width:340px){.bx-command-metrics{grid-template-columns:1fr}.bx-intelligence-grid{grid-template-columns:1fr 1fr}.bx-countdown-units span{letter-spacing:0;font-size:7px}}
