@@ -35,6 +35,17 @@
   return out;
  }
 
+ // Wrap header+tabs in one sticky container instead of giving each its own
+ // independent `position:sticky` with a hardcoded pixel offset between them
+ // (the old baratayuda-x-theme.css used `top:calc(60px + env(safe-area-inset-top))`
+ // on .bx-tabs, assuming .bx-header is always exactly 60px tall). That assumption
+ // held in every Playwright run — headless Chromium reports
+ // env(safe-area-inset-top) as 0 unless a device is explicitly emulated with a
+ // notch — but broke on a real notched iPhone, where the header grows taller
+ // than 60px and the tabs bar then overlapped it. Reported live on-device by
+ // the user as "tumpang tindih" (overlapping) on mobile. A single sticky
+ // wrapper stacks them in normal flow, so there is no height to guess.
+ const bxNavWrap=document.createElement('div');bxNavWrap.className='bx-nav-wrap';
  const bxHeader=document.createElement('div');bxHeader.className='bx-header';
  const bxLogoSrc=document.querySelector('.approved-brand img')?.getAttribute('src')||'';
  // .bx-brand-text stacks the eyebrow above the wordmark (two-line lockup).
@@ -43,9 +54,13 @@
  // brand to ~295px at 393px width and squeezing .header-account-actions
  // (refresh/team-context/theme toggle) down to a 20px-wide button, below
  // the 24px touch-target floor (caught by d10-acceptance.spec.mjs).
- bxHeader.innerHTML='<div class="bx-brand"><div class="bx-brand-text"><span class="bx-eyebrow">FPL INTELLIGENCE</span><strong>BARATAYUDA<em>.</em></strong></div></div><div class="bx-theme-host"></div>';
+ // The real FPL iphoenk logo (reused from .approved-brand) is the brand mark
+ // — kept at its own prominent size, never shrunk into a small icon beside a
+ // competing text wordmark. "BARATAYUDA" stays only as a small caption under
+ // it, matching the existing logo's own role in approved-layout.js.
+ bxHeader.innerHTML='<div class="bx-brand"><div class="bx-brand-text"><small class="bx-eyebrow">BARATAYUDA X</small></div></div><div class="bx-theme-host"></div>';
  if(bxLogoSrc){
-  const img=document.createElement('img');img.src=bxLogoSrc;img.alt='FPL iphoenk';img.width=28;img.height=28;img.className='bx-logo';
+  const img=document.createElement('img');img.src=bxLogoSrc;img.alt='FPL iphoenk';img.className='bx-logo';
   bxHeader.querySelector('.bx-brand').prepend(img);
  }
 
@@ -79,7 +94,8 @@
   bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');
  });
 
- document.body.prepend(bxTabs,bxHeader);
+ bxNavWrap.append(bxHeader,bxTabs);
+ document.body.prepend(bxNavWrap);
 
  // Reuse the existing account/reload/theme controls (theme.js, desktop-shell.js,
  // dashboard-focus.js) rather than duplicating their logic; move the whole
