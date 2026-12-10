@@ -1,8 +1,9 @@
 # BARATAYUDA X — Capability Acceptance Matrix
 
-Status per 2026-12-10, verified against the production codebase at commit
-`9ff12be` (main, deployed as `fpl-iphoenk.vercel.app`, PRs #249/#250/#252/#253
-merged and live). Status taxonomy: PASS / FAIL / BLOCKED / NOT VERIFIED / NOT
+Status per 2026-12-10. Production baseline is commit `6008269`; the mobile
+Command Center/countdown work below is verified on its feature branch and must
+not be marked live until its PR is merged and the production alias is validated.
+Status taxonomy: PASS / FAIL / BLOCKED / NOT VERIFIED / NOT
 APPLICABLE. A feature's navigation tab or file existing is not by itself
 evidence of PASS — each row cites the concrete artifact checked, and
 reachability claims are checked by clicking the actual rendered nav control in
@@ -54,6 +55,22 @@ only that what was already shipped is now actually discoverable.
 | 6 | Strategy Presets — Fortress/Steady/Balanced/Hunter/Berserk, adaptive to mini-league conditions | **PARTIAL** | Shipped: 3 static presets (Conservative/Balanced/Aggressive) filtering by horizon + minimum gain only (`strategy-presets.mjs`). | Not the approved 5-preset naming/set; no adaptive logic exists — presets are fixed thresholds, not conditioned on mini-league state (e.g. rival gap from Rival Radar). Depends on item 5 for any adaptive signal. |
 | 7 | Six-repository capability adoption, incl. OpenFPL / Open FPL Solver as validated offline challengers | **PARTIAL** | `docs/ADOPTION_BACKLOG.md` (updated 2026-10-25) lists already-shipped ideas (xGI/defensive-contribution analysis, prediction archive, FT reconstruction, mini-league awards, differential metrics) and an explicit remaining-gaps list (Monte Carlo — blocked, source repo has only a README; minutes model; odds-to-xG; price-change history; audit journal; last-good snapshot; ledger-to-V12 link). | OpenFPL / Open FPL Solver are not mentioned in the existing backlog docs at all — no evaluation has been done; this is new scope, not yet started. |
 | 8 | Canonical V6/V12 integration, complete and verified | **BLOCKED** | `docs/N5_V12_CONTRACT_COMPATIBILITY.md`: three frontend consumers currently fail closed (not crash, not wrong numbers, but unhelpful wording) when a real canonical `FPL_V12_CANONICAL_DECISION_V1` payload arrives. A scoped fix is designed but explicitly **not implemented**, blocked on an unavailable redacted real canonical payload sample needed to confirm the `decision.scenarios` shape matches the public contract. `FPL_V12_CANONICAL_URL` must stay unset in production until this ships, per the same doc. | Cannot be completed without the blocking artifact (real redacted canonical sample) or an explicit decision to implement against the public-contract shape as a hypothesis and verify later. |
+
+## Urgent mobile Command Center release gate
+
+Feature-branch evidence:
+
+- Fixed five-column mobile bottom dock: Home, My Team, Transfers, League and More. The dock uses iOS safe-area insets and has no horizontal navigation scrolling.
+- More is generated from the complete live `menuGroups` registry and opens a vertically scrollable bottom sheet; no direct-hash-only discoverability claim is accepted.
+- `01 / COMMAND CENTER` renders before Squad Portrait for both connected teams and public visitors without an Entry ID.
+- The Official FPL deadline countdown derives its target from `bootstrap-static.events[].deadline_time`, updates text once per second without refetching, clamps at zero, recalculates on visibility return, and exposes all six preparation phases.
+- Sections `03 / FOOTBALL INTELLIGENCE` and `04 / LEARNING & PERFORMANCE` link only to existing functional views and label partial capability honestly.
+- Automated gate: 411/411 Node tests, Vercel build, Worker build, browser syntax and `git diff --check` pass on the feature branch.
+
+Still required before marking production PASS: PR/CI completion, Vercel READY,
+live click-through at 320/375/393/430/768/1440 in both themes, production
+horizontal-overflow measurements, and saved before/after screenshots. Chromium
+emulation is not physical iPhone Safari evidence.
 
 ## What "done" would require, honestly
 
