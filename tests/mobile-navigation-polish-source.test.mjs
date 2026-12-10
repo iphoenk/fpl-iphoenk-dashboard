@@ -41,6 +41,16 @@ test('Squad Portrait does not repeat Command Center financial and rank metrics',
  assert.doesNotMatch(pitchCard,/Squad market value|Public bank|GW points|Total points|Overall rank|GW rank|OR change/);
 });
 
+test('Command Center prioritizes four key metrics and progressively discloses secondary account facts',()=>{
+ const start=decision.indexOf('function commandCenterCard()');
+ const end=decision.indexOf('function intelligenceSection()',start);
+ const commandCard=decision.slice(start,end);
+ assert.match(commandCard,/bx-command-metrics-primary/);
+ assert.match(commandCard,/bx-command-details/);
+ assert.match(commandCard,/Team value, bank, chips &amp; data source/);
+ assert.match(commandCard,/bx-command-metrics-secondary/);
+});
+
 test('mobile deadline is a compact information strip',()=>{
  assert.match(command,/grid-template-columns:auto 1fr/);
  assert.match(command,/\.bx-countdown-top\{grid-column:1/);
