@@ -3,12 +3,12 @@
 // groups with explicit reason codes. Computes no new scores and fabricates no
 // price, ownership, or form figures; every field it reads must already be on
 // the input record, or the player is excluded with an UNAVAILABLE reason.
-const positions=['GK','DEF','MID','FWD'];
-const string=x=>typeof x==='string'&&x.trim().length>0;
-const finite=x=>Number.isFinite(x);
+const UNIVERSE_POSITIONS=['GK','DEF','MID','FWD'];
+const nonEmptyName=x=>typeof x==='string'&&x.trim().length>0;
+const isFiniteNumber=x=>Number.isFinite(x);
 
 function validPlayer(p){
- return p&&string(p.id)&&string(p.name)&&positions.includes(p.position)&&finite(p.price)&&p.price>0;
+ return p&&nonEmptyName(p.id)&&nonEmptyName(p.name)&&UNIVERSE_POSITIONS.includes(p.position)&&isFiniteNumber(p.price)&&p.price>0;
 }
 
 // Pure set classification: membership in the owner's current 15, the engine's
@@ -52,8 +52,8 @@ export function venOverlay({our15Ids,startingXiIds,eligibleIds}){
 // score (V12's, not this module's) — this file breaks no ties on invented
 // criteria and performs no scoring of its own.
 export function candidateShortlist(classified,playersById,{position,limit=10}){
- if(!classified||classified.ok!==true||!positions.includes(position)||!Number.isSafeInteger(limit)||limit<1)return {ok:false,reason:'UNAVAILABLE_OR_INVALID'};
- const rows=classified.entries.filter(e=>e.ok&&e.group==='UNIVERSE_CANDIDATE').map(e=>({...e,player:playersById.get(e.id)})).filter(e=>e.player&&e.player.position===position&&finite(e.player.evidence_score));
+ if(!classified||classified.ok!==true||!UNIVERSE_POSITIONS.includes(position)||!Number.isSafeInteger(limit)||limit<1)return {ok:false,reason:'UNAVAILABLE_OR_INVALID'};
+ const rows=classified.entries.filter(e=>e.ok&&e.group==='UNIVERSE_CANDIDATE').map(e=>({...e,player:playersById.get(e.id)})).filter(e=>e.player&&e.player.position===position&&isFiniteNumber(e.player.evidence_score));
  rows.sort((a,b)=>b.player.evidence_score-a.player.evidence_score);
  return {ok:true,shortlist:rows.slice(0,limit).map(r=>({id:r.id,evidence_score:r.player.evidence_score,reasons:r.reasons}))};
 }

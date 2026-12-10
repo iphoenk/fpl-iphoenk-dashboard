@@ -2,11 +2,11 @@
 const integer=x=>Number.isSafeInteger(x)&&x>0;
 const string=x=>typeof x==='string'&&x.trim().length>0;
 const validContext=c=>c&&integer(c.entry_id)&&integer(c.planning_gw)&&[1,3,5].includes(c.horizon)&&integer(c.source_squad_gw)&&c.source_squad_gw<=c.planning_gw&&string(c.season)&&string(c.input_fingerprint)&&string(c.revision);
-const keys=['entry_id','planning_gw','horizon','source_squad_gw','season','input_fingerprint','revision'];
+const DECISION_CONTEXT_KEYS=['entry_id','planning_gw','horizon','source_squad_gw','season','input_fingerprint','revision'];
 
 // Input must be normalized server-side, with canonical provenance validated independently.
 export function sameDecisionContext(a,b){
- return Boolean(validContext(a)&&validContext(b)&&keys.every(k=>a[k]===b[k]));
+ return Boolean(validContext(a)&&validContext(b)&&DECISION_CONTEXT_KEYS.every(k=>a[k]===b[k]));
 }
 export function presentationState(snapshot,expected,now=Date.now()){
  if(!snapshot||!sameDecisionContext(snapshot.context,expected))return {status:'BLOCK',reason:'CONTEXT_MISMATCH'};
@@ -43,7 +43,7 @@ export function haulConcentrationFlag(matches){
 // Refuses silently rather than inferring any unpublished rival squad or captain choice.
 export function rivalRelativeGain(ours,rival){
  const valid=s=>s&&s.published===true&&sameDecisionContext(s.context,s.context)&&Number.isFinite(s.effective_points)&&(s.captain_multiplier===1||s.captain_multiplier===2||s.captain_multiplier===3);
- if(!valid(ours)||!valid(rival)||!keys.every(k=>ours.context[k]===rival.context[k]))return {ok:false,reason:'UNPUBLISHED_OR_CONTEXT_MISMATCH'};
+ if(!valid(ours)||!valid(rival)||!DECISION_CONTEXT_KEYS.every(k=>ours.context[k]===rival.context[k]))return {ok:false,reason:'UNPUBLISHED_OR_CONTEXT_MISMATCH'};
  return {ok:true,gap:ours.effective_points-rival.effective_points,oursCaptainMultiplier:ours.captain_multiplier,rivalCaptainMultiplier:rival.captain_multiplier};
 }
 
