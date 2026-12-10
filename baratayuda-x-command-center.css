@@ -68,6 +68,10 @@ body[data-view=dashboard] .decision-primary{display:grid!important;grid-template
 .bx-command-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 .bx-command-metric{min-width:0;padding:11px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .bx-command-metric span,.bx-command-metric small{display:block;color:var(--muted);font-size:9px;line-height:1.3}.bx-command-metric strong{display:block;margin-top:5px;font-size:17px;line-height:1.1;overflow-wrap:anywhere}.bx-command-metric small{margin-top:5px}
+.bx-command-details{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+.bx-command-details>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;list-style:none;cursor:pointer;color:var(--muted);font-size:10px;font-weight:700}
+.bx-command-details>summary::-webkit-details-marker{display:none}.bx-command-details>summary span{color:var(--lime);font-size:9px}.bx-command-details[open]>summary span{font-size:0}.bx-command-details[open]>summary span::after{content:"Hide";font-size:9px}
+.bx-command-metrics-secondary{margin-top:4px}
 .bx-command-brief{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;padding:14px;border-radius:13px;background:#0d342d;color:#f1f7f2}
 .bx-command-brief h2{margin:6px 0 4px;font-size:18px}.bx-command-brief p{color:#b9cec7}
 .bx-command-actions{display:flex;flex:0 0 auto;gap:7px}.bx-command-actions button,.bx-intelligence-grid button,.bx-learning button{border:1px solid #ffffff36;border-radius:10px;background:#ffffff0c;color:inherit;padding:9px 11px;cursor:pointer}
@@ -87,6 +91,8 @@ body[data-view=dashboard] .decision-primary{display:grid!important;grid-template
  .bx-countdown{padding:11px}.bx-countdown-top{align-items:flex-start}.bx-countdown-top>span{max-width:48%;text-align:center}
  .bx-countdown-units{gap:4px}.bx-countdown-units>div{padding:9px 2px}.bx-countdown-units strong{font-size:clamp(20px,8vw,29px)}
  .bx-command-metrics{gap:6px}.bx-command-metric{padding:9px}.bx-command-metric strong{font-size:15px}
+ .bx-command-metrics-primary .bx-command-metric{padding:8px 9px;background:transparent;border-radius:9px}
+ .bx-command-metrics-primary .bx-command-metric small{margin-top:3px;font-size:8px}
  .bx-command-brief{align-items:stretch;flex-direction:column}.bx-command-actions{display:grid;grid-template-columns:1fr 1fr}.bx-command-actions button{white-space:normal}
  .bx-intelligence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.bx-intelligence-grid button{min-height:105px;padding:9px}
  .bx-learning>div{grid-template-columns:1fr}
