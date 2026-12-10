@@ -36,6 +36,7 @@ test('Command Center is first and public-safe',()=>{
   assert.match(nav,/function bxClosePublicGate\(\)/);
   assert.match(nav,/document\.body\.classList\.remove\('connecting-team'\)/);
   assert.match(nav,/if\(shell\)shell\.inert=false/);
+  assert.match(nav,/showView=function\(view\)\{bxPublicShowView\(view\);if\(!state\.entry\)bxClosePublicGate\(\);\}/);
 });
 
 test('countdown is official, second-based, phase-aware and background-safe',()=>{
