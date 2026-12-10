@@ -1,0 +1,103 @@
+// BARATAYUDA X — unified navigation (visual transformation, milestone 1).
+//
+// Root cause this replaces: five earlier nav generations (the hand-authored
+// sidebar .nav in ui.html, refined-layout.js's advanced-menu/mobile-bottom-nav/
+// mobile-more, approved-layout.js's top .approved-navigation, and
+// desktop-shell.js's hardcoded .app-side rail) each took a one-time DOM/array
+// snapshot before later files (universe-scanner-ui.js, rival-radar-ui.js, and
+// any future addition) finished calling menuGroups.push(...). Universe Scanner
+// and Rival Radar were consequently invisible in every real nav surface in
+// production (confirmed: zero `data-view="rivals"`/`data-view="universe"` in
+// the live HTML), reachable only via a direct URL hash.
+//
+// This file runs LAST in the build (after every file that registers a view),
+// so menuGroups is guaranteed complete. It builds ONE registry-driven nav from
+// the live array instead of a hardcoded or snapshotted list, so any future
+// menuGroups.push(...) call is automatically reachable with no further wiring.
+// It does not touch showView(), state, or any data-rendering logic — only
+// presentation — so every view keeps its existing real data bindings.
+(function(){
+ if(document.querySelector('.bx-tabs'))return;
+
+ // Primary tabs shown directly; everything else (including views registered
+ // by later files) goes in the "More" overflow. Defensive: filtered to ids
+ // that actually exist, so a renamed/removed view can't produce a dead button.
+ const bxPrimaryOrder=['dashboard','tim','transfers','fixtures','liga','labs'];
+
+ function bxAllEntries(){
+  const seen=new Set(),out=[];
+  for(const [,items] of menuGroups){
+   for(const [id,label] of items){
+    if(seen.has(id))continue;
+    seen.add(id);out.push([id,label]);
+   }
+  }
+  return out;
+ }
+
+ const bxHeader=document.createElement('div');bxHeader.className='bx-header';
+ const bxLogoSrc=document.querySelector('.approved-brand img')?.getAttribute('src')||'';
+ // .bx-brand-text stacks the eyebrow above the wordmark (two-line lockup).
+ // Without this wrapper both were direct flex children of the row-flex
+ // .bx-brand, so they sat side by side instead of stacked — inflating the
+ // brand to ~295px at 393px width and squeezing .header-account-actions
+ // (refresh/team-context/theme toggle) down to a 20px-wide button, below
+ // the 24px touch-target floor (caught by d10-acceptance.spec.mjs).
+ bxHeader.innerHTML='<div class="bx-brand"><div class="bx-brand-text"><span class="bx-eyebrow">FPL INTELLIGENCE</span><strong>BARATAYUDA<em>.</em></strong></div></div><div class="bx-theme-host"></div>';
+ if(bxLogoSrc){
+  const img=document.createElement('img');img.src=bxLogoSrc;img.alt='FPL iphoenk';img.width=28;img.height=28;img.className='bx-logo';
+  bxHeader.querySelector('.bx-brand').prepend(img);
+ }
+
+ const bxTabs=document.createElement('nav');bxTabs.className='bx-tabs';bxTabs.setAttribute('aria-label','Primary navigation');
+
+ // Build the button markup exactly once. menuGroups is already complete by
+ // the time this file runs (see header comment), so there is nothing to
+ // react to later — and rebuilding on every body[data-view] mutation (which
+ // fires even when the app re-sets the same value, e.g. from a periodic
+ // refresh) would blow away an open <details class="bx-more"> the instant a
+ // user opened "More", since a fresh element always starts closed.
+ function bxBuild(){
+  const entries=bxAllEntries();
+  const byId=Object.fromEntries(entries);
+  const primary=bxPrimaryOrder.filter(id=>byId[id]!==undefined);
+  const rest=entries.filter(([id])=>!primary.includes(id));
+  bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'">'+esc(byId[id])+'</button>').join('')
+   +(rest.length?'<details class="bx-more"><summary>More<span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'">'+esc(label)+'</button>').join('')+'</div></details>':'');
+ }
+
+ // Cheap, idempotent: only toggles .active — never touches the DOM structure,
+ // so an open "More" panel survives any number of these calls.
+ function bxSyncActive(){
+  const activeView=document.body.dataset.view||'dashboard';
+  bxTabs.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));
+ }
+
+ bxTabs.addEventListener('click',e=>{
+  const b=e.target.closest('[data-view]');if(!b)return;
+  showView(b.dataset.view);
+  bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');
+ });
+
+ document.body.prepend(bxTabs,bxHeader);
+
+ // Reuse the existing account/reload/theme controls (theme.js, desktop-shell.js,
+ // dashboard-focus.js) rather than duplicating their logic; move the whole
+ // .header-account-actions group — which already holds the team context
+ // button, #refreshButton, and the theme toggle — into the new header. It
+ // previously lived inside .approved-header, which is now hidden; without
+ // this move #refreshButton and the team-context control would be hidden
+ // along with it (caught by tests/browser/refresh-icon.spec.mjs).
+ const existingActions=document.querySelector('.header-account-actions');
+ const themeHost=bxHeader.querySelector('.bx-theme-host');
+ if(existingActions)themeHost.replaceWith(existingActions);
+ else{
+  const existingToggle=document.getElementById('themeToggle');
+  if(existingToggle)themeHost.appendChild(existingToggle);
+ }
+
+ document.body.classList.add('bx-nav-active');
+ bxBuild();
+ bxSyncActive();
+ new MutationObserver(bxSyncActive).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+})();
