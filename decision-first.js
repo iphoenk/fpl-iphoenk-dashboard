@@ -159,17 +159,8 @@ function publicFormationEvidence(s,planningGw,name){
     const starters=picks.filter(p=>p.position<=11);
     const outfield=[2,3,4].map(type=>starters.filter(p=>state.players[p.element]?.element_type===type).length);
     const formation=starters.length===11&&outfield.reduce((sum,count)=>sum+count,0)===10?outfield.join('-'):null;
-    const cap=picks.find(p=>p.is_captain),vice=picks.find(p=>p.is_vice_captain);
-    const flags=picks.map(p=>state.players[p.element]).filter(p=>p&&p.status!=='a');
-    const history=state.picks?.entry_history||{},entry=state.entry||{};
-    const gwPoints=history.points,totalPoints=entry.summary_overall_points??history.total_points;
-    const overallRank=entry.summary_overall_rank??history.overall_rank,gwRank=history.rank;
-    const previousOverall=history.previous_overall_rank;
-    const rankChange=Number.isFinite(Number(previousOverall))&&Number.isFinite(Number(overallRank))?Number(previousOverall)-Number(overallRank):null;
-    const stat=(label,value)=>'<div class="decision-team-stat"><span>'+label+'</span><strong>'+safeName(value===null||value===undefined||value===''?'—':String(value))+'</strong></div>';
-    const squadValue=history.value,publicBank=history.bank;
-    const moneyLabel=value=>Number.isFinite(Number(value))?'£'+(Number(value)/10).toFixed(1)+'m':'—';
-    const summary='<div class="decision-team-summary"><div class="decision-team-identity"><strong>'+safeName(entry.name||'Current Team')+'</strong><small>Team ID: '+safeName(entry.id||'—')+'</small></div><div class="decision-team-finance"><div><span>Squad market value</span><strong>'+moneyLabel(squadValue)+'</strong></div><div><span>Public bank</span><strong>'+moneyLabel(publicBank)+'</strong></div></div><div class="decision-team-stats">'+stat('GW points',gwPoints)+stat('Total points',totalPoints)+stat('Overall rank',overallRank)+stat('GW rank',gwRank)+stat('OR change',rankChange===null?'—':(rankChange>0?'↑ ':rankChange<0?'↓ ':'')+Math.abs(rankChange))+'<div class="decision-team-chip"><span>Chip</span><strong>'+safeName(state.picks?.active_chip||'None')+'</strong></div></div>'+(state.scoreContext&&(state.scoreContext.warnings.length||state.scoreContext.finality!=='CHECKED')?'<p class="decision-score-basis" role="note">GW '+safeName(state.scoreContext.gameweek)+' · '+safeName(describeScoreBasis(state.scoreContext))+'</p>':'')+'</div>';
+    const entry=state.entry||{};
+    const summary='<div class="decision-team-summary"><div class="decision-team-identity"><strong>'+safeName(entry.name||'Current Team')+'</strong><small>Entry ID: '+safeName(entry.id||'—')+'</small></div></div>';
     const pitch=actualPitch?.innerHTML||'<div class="decision-empty">Starting XI is loading.</div>';
     const bench=actualBench?.innerHTML||'<div class="decision-empty">Bench is loading.</div>';
     return '<article class="decision-panel decision-team"><header class="decision-panel-head"><div><h2>Current Team'+(formation?'<span class="decision-formation" aria-label="Formation '+formation+'">'+formation+'</span>':'')+'</h2><p>Starting XI and bench from published GW '+safeName(state.gw||'—')+'</p></div></header>'+summary+
