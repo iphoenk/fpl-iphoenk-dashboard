@@ -121,7 +121,13 @@ function publicFormationEvidence(s,planningGw,name){
     return '<section class="bx-command-center" aria-labelledby="bxCommandTitle">'+identity+countdown+'<div class="bx-command-metrics">'+metrics+'</div><div class="bx-command-brief"><div><small>AI DECISION BRIEF</small><h2 id="bxCommandTitle">'+safeName(action)+'</h2><p>'+safeName(entry?sourceStatus+' · Facts from Official FPL; projections and assumptions remain labelled.':'Connect a public Entry ID for squad-specific metrics, or continue with fixtures, Universe Scanner and AI Discussion where available.')+'</p></div><div class="bx-command-actions"><button type="button" data-goto="'+(entry?'planning':'fixtures')+'">'+(entry?'Review plan':'View fixtures')+' ↗</button><button type="button" data-goto="universe">Universe Scanner ↗</button></div></div></section>';
   }
   function intelligenceSection(){
-    const cards=[
+    const primary=[
+      ['ai','Diskusi AI','Live','Discuss the active GW with grounded tools'],
+      ['labs','Player Explorer','Available','Project and filter the player pool'],
+      ['market','Price Watch','Available','Track price risk and market movement'],
+      ['liga','Mini-League','Available','Open standings and rival context']
+    ];
+    const advanced=[
       ['universe','Universe Scanner','Available','Screen the public player universe'],
       ['modelinsights','Tactical Intelligence','Available','Review model and match evidence'],
       ['playercompare','Player Comparison','Available','Compare players side by side'],
@@ -131,7 +137,8 @@ function publicFormationEvidence(s,planningGw,name){
       ['transfers','Strategy Presets','Available','Apply transfer risk presets'],
       ['chips','Chip Planner','Available','Plan chips without account mutation']
     ];
-    return '<section class="bx-intelligence" aria-labelledby="bxIntelligenceTitle"><header><small>03 / FOOTBALL INTELLIGENCE</small><h2 id="bxIntelligenceTitle">Make the next decision</h2><p>Every card opens an implemented dashboard capability. MVP status means the feature is functional but not yet at its complete target depth.</p></header><div class="bx-intelligence-grid">'+cards.map(([view,title,status,copy])=>'<button type="button" data-goto="'+view+'"><span>'+safeName(status)+'</span><strong>'+safeName(title)+'</strong><small>'+safeName(copy)+'</small></button>').join('')+'</div></section>';
+    const card=([view,title,status,copy])=>'<button type="button" '+(view==='ai'?'data-open-ai="true"':'data-goto="'+view+'"')+'><span>'+safeName(status)+'</span><strong>'+safeName(title)+'</strong><small>'+safeName(copy)+'</small></button>';
+    return '<section class="bx-intelligence" aria-labelledby="bxIntelligenceTitle"><header><small>03 / FOOTBALL INTELLIGENCE</small><h2 id="bxIntelligenceTitle">Decision workspace</h2><p>Start with a task. Facts, projections and assumptions remain explicitly separated.</p></header><div class="bx-intelligence-grid bx-intelligence-primary">'+primary.map(card).join('')+'</div><details class="bx-intelligence-more"><summary>More intelligence <span>'+advanced.length+' tools</span></summary><div class="bx-intelligence-grid">'+advanced.map(card).join('')+'</div></details></section>';
   }
   function learningSection(){
     return '<section class="bx-learning" aria-labelledby="bxLearningTitle"><header><small>04 / LEARNING &amp; PERFORMANCE</small><h2 id="bxLearningTitle">Forecast accountability</h2><p>Only settled, pre-deadline forecasts are evaluated. Decision regret remains unavailable until decision snapshots exist.</p></header><div><button type="button" data-goto="accuracy"><strong>Forecast vs actual</strong><span>Historical accuracy and model benchmarking ↗</span></button><button type="button" data-goto="modelinsights"><strong>Model evidence</strong><span>Inspect sources, freshness and data quality ↗</span></button><article><strong>Learning Loop</strong><span>Partial · forecast archive available; decision evaluation not yet captured</span></article></div></section>';
@@ -387,6 +394,10 @@ function publicFormationEvidence(s,planningGw,name){
     refreshLeagueSnapshot(id);
   });
   document.addEventListener('click',e=>{
+    if(e.target.closest?.('[data-open-ai]')){
+      document.dispatchEvent(new CustomEvent('open-ai-analyst',{detail:{source:'decision-workspace'}}));
+      return;
+    }
     const stepButton=e.target.closest?.('.decision-fixtures [data-fixture-step]');
     if(stepButton){
       if(stepButton.disabled)return;
