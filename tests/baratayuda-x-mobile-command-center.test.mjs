@@ -52,4 +52,6 @@ test('countdown is official, second-based, phase-aware and background-safe',()=>
   assert.match(decision,/GAMEWEEK LOCKED/);
   assert.match(decision,/document\.addEventListener\('visibilitychange'/);
   assert.match(command,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+  assert.match(command,/body\[data-view=dashboard\] \.decision-first\{display:flex!important/);
+  assert.match(command,/body\[data-view=dashboard\] \.decision-primary\{display:grid!important/);
 });
