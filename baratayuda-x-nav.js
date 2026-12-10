@@ -22,7 +22,9 @@
  // Primary tabs shown directly; everything else (including views registered
  // by later files) goes in the "More" overflow. Defensive: filtered to ids
  // that actually exist, so a renamed/removed view can't produce a dead button.
- const bxPrimaryOrder=['dashboard','tim','transfers','fixtures','liga','labs'];
+ const bxPrimaryOrder=['dashboard','tim','transfers','liga'];
+ const bxPrimaryLabels={dashboard:'Home',tim:'My Team',transfers:'Transfers',liga:'League'};
+ const bxIcons={dashboard:'⌂',tim:'♟',transfers:'⇄',liga:'♛'};
 
  function bxAllEntries(){
   const seen=new Set(),out=[];
@@ -77,8 +79,8 @@
   const byId=Object.fromEntries(entries);
   const primary=bxPrimaryOrder.filter(id=>byId[id]!==undefined);
   const rest=entries.filter(([id])=>!primary.includes(id));
-  bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'">'+esc(byId[id])+'</button>').join('')
-   +(rest.length?'<details class="bx-more"><summary>More<span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'">'+esc(label)+'</button>').join('')+'</div></details>':'');
+  bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'" aria-label="'+esc(bxPrimaryLabels[id]||byId[id])+'"><span class="bx-nav-icon" aria-hidden="true">'+bxIcons[id]+'</span><span>'+esc(bxPrimaryLabels[id]||byId[id])+'</span></button>').join('')
+   +(rest.length?'<details class="bx-more"><summary aria-label="More features"><span class="bx-nav-icon" aria-hidden="true">•••</span><span>More</span><span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-backdrop" aria-hidden="true"></div><div class="bx-more-sheet" role="dialog" aria-label="All dashboard features"><div class="bx-more-head"><div><small>BARATAYUDA X</small><strong>All features</strong></div><button type="button" class="bx-more-close" aria-label="Close feature menu">×</button></div><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+esc(String(label).trim().slice(0,1).toUpperCase())+'</span><span>'+esc(label)+'</span></button>').join('')+'</div></div></details>':'');
  }
 
  // Cheap, idempotent: only toggles .active — never touches the DOM structure,
@@ -89,9 +91,17 @@
  }
 
  bxTabs.addEventListener('click',e=>{
+  if(e.target.closest('.bx-more-close')){bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');return;}
   const b=e.target.closest('[data-view]');if(!b)return;
   showView(b.dataset.view);
   bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');
+ });
+ bxTabs.addEventListener('toggle',e=>{
+  if(!e.target.matches?.('.bx-more'))return;
+  document.body.classList.toggle('bx-sheet-open',e.target.open);
+ },true);
+ document.addEventListener('click',e=>{
+  if(e.target.closest('.bx-more-backdrop'))bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');
  });
 
  bxNavWrap.append(bxHeader,bxTabs);
@@ -113,6 +123,32 @@
  }
 
  document.body.classList.add('bx-nav-active');
+ // The dashboard is public-first. The legacy connection gate used to make the
+ // entire shell inert until an Entry ID was supplied, which also hid public
+ // fixtures, scouting and the Command Center. Dismiss it on first public load;
+ // the existing header team control can still reopen it at any time.
+ function bxClosePublicGate(){
+  if(state.entry)return;
+  const gate=document.getElementById('connectionGate'),shell=document.querySelector('.shell');
+  gate?.classList.add('hidden');document.body.classList.remove('connecting-team');document.body.classList.add('bx-public-mode');
+  if(shell)shell.inert=false;
+ }
+ bxClosePublicGate();
+ const bxPublicShowView=showView;
+ showView=function(view){bxPublicShowView(view);if(!state.entry)bxClosePublicGate();};
+ document.addEventListener('click',e=>{
+  if(!e.target.closest?.('#closeConnection')||state.entry)return;
+  e.preventDefault();e.stopImmediatePropagation();bxClosePublicGate();
+ },true);
+ document.addEventListener('click',e=>{
+  if(state.entry||!e.target.closest?.('#activeTeamContext,#focusEntry'))return;
+  setTimeout(()=>openConnection(),0);
+ });
+ const gate=document.getElementById('connectionGate');
+ if(gate)new MutationObserver(()=>{
+  const close=document.getElementById('closeConnection');
+  if(!state.entry&&!gate.classList.contains('hidden')&&close)close.classList.remove('hidden');
+ }).observe(gate,{attributes:true,attributeFilter:['class']});
  bxBuild();
  bxSyncActive();
  new MutationObserver(bxSyncActive).observe(document.body,{attributes:true,attributeFilter:['data-view']});

@@ -56,16 +56,15 @@ test('Universe Scanner never claims a group count without a classification resul
   expect(bodyText).toContain('V12 remains the sole decision authority');
 });
 
-test('without a connected team, Universe Scanner asks to connect rather than showing fabricated squad data',async({page})=>{
+test('without a connected team, Universe Scanner remains public and does not fabricate squad overlays',async({page})=>{
   await page.setViewportSize({width:1100,height:1024});
   await mockApi(page,{});
   await page.goto('/#universe');
-  // With no saved Entry ID, the app's existing global connection gate takes
-  // over (the rest of the shell, Universe Scanner included, is made inert) —
-  // this is the real, pre-existing anti-fabrication mechanism, not a
-  // per-view empty state. Assert that real behaviour rather than a
-  // Universe-Scanner-specific placeholder.
-  await expect(page.locator('#connectionGate')).toBeVisible({timeout:30000});
-  await expect(page.locator('#connectionGate')).toContainText('Connect your FPL team');
-  await expect(page.locator('#view-universe')).not.toBeVisible();
+  // Public-first architecture keeps scouting usable without an Entry ID.
+  // The route stays reachable and explains which personal overlay needs an
+  // Entry ID; it must not invent OUR15 or starting-XI membership.
+  await expect(page.locator('#connectionGate')).toBeHidden({timeout:30000});
+  await expect(page.locator('#view-universe')).toBeVisible();
+  await expect(page.locator('#view-universe')).toContainText('Connect your Entry ID');
+  await expect(page.locator('#view-universe .stat')).toHaveCount(0);
 });
