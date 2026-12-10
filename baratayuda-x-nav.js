@@ -123,6 +123,26 @@
  }
 
  document.body.classList.add('bx-nav-active');
+ // The dashboard is public-first. The legacy connection gate used to make the
+ // entire shell inert until an Entry ID was supplied, which also hid public
+ // fixtures, scouting and the Command Center. Dismiss it on first public load;
+ // the existing header team control can still reopen it at any time.
+ function bxClosePublicGate(){
+  if(state.entry)return;
+  const gate=document.getElementById('connectionGate'),shell=document.querySelector('.shell');
+  gate?.classList.add('hidden');document.body.classList.remove('connecting-team');document.body.classList.add('bx-public-mode');
+  if(shell)shell.inert=false;
+ }
+ bxClosePublicGate();
+ document.addEventListener('click',e=>{
+  if(!e.target.closest?.('#closeConnection')||state.entry)return;
+  e.preventDefault();e.stopImmediatePropagation();bxClosePublicGate();
+ },true);
+ const gate=document.getElementById('connectionGate');
+ if(gate)new MutationObserver(()=>{
+  const close=document.getElementById('closeConnection');
+  if(!state.entry&&!gate.classList.contains('hidden')&&close)close.classList.remove('hidden');
+ }).observe(gate,{attributes:true,attributeFilter:['class']});
  bxBuild();
  bxSyncActive();
  new MutationObserver(bxSyncActive).observe(document.body,{attributes:true,attributeFilter:['data-view']});
