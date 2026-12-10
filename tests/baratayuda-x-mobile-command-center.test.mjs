@@ -1,0 +1,51 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
+const nav=read('baratayuda-x-nav.js');
+const theme=read('baratayuda-x-theme.css');
+const decision=read('decision-first.js');
+const command=read('baratayuda-x-command-center.css');
+
+test('mobile navigation is a fixed five-column dock without horizontal scrolling',()=>{
+  assert.match(nav,/const bxPrimaryOrder=\['dashboard','tim','transfers','liga'\]/);
+  assert.match(nav,/<span>More<\/span>/);
+  assert.match(theme,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
+  assert.match(theme,/position:fixed;left:max\(8px,env\(safe-area-inset-left\)\)/);
+  assert.match(theme,/bottom:max\(8px,env\(safe-area-inset-bottom\)\)/);
+  assert.match(theme,/html,body\{max-width:100%;overflow-x:hidden\}/);
+  assert.doesNotMatch(theme,/\.bx-tabs\{[^}]*overflow-x:auto/s);
+});
+
+test('More is a scrollable registry-driven bottom sheet',()=>{
+  assert.match(nav,/for\(const \[,items\] of menuGroups\)/);
+  assert.match(nav,/class="bx-more-sheet" role="dialog"/);
+  assert.match(theme,/max-height:min\(78dvh,680px\)/);
+  assert.match(theme,/\.bx-more-grid\{[^}]*overflow-y:auto/s);
+});
+
+test('Command Center is first and public-safe',()=>{
+  assert.ok(decision.indexOf('commandCenterCard()')<decision.indexOf("pitchCard()+leagueCard()"));
+  assert.match(decision,/01 \/ COMMAND CENTER/);
+  assert.match(decision,/Public Football Intelligence/);
+  assert.match(decision,/Free transfers/);
+  assert.match(decision,/Not fabricated/);
+  assert.match(decision,/03 \/ FOOTBALL INTELLIGENCE/);
+  assert.match(decision,/04 \/ LEARNING &amp; PERFORMANCE/);
+});
+
+test('countdown is official, second-based, phase-aware and background-safe',()=>{
+  assert.match(decision,/state\.bootstrap\?\.events/);
+  assert.match(decision,/Date\.parse\(event\.deadline_time\)/);
+  assert.match(decision,/setInterval\(tickCommandCountdown,1000\)/);
+  assert.match(decision,/Math\.max\(0,Math\.ceil/);
+  assert.match(decision,/EARLY PREPARATION/);
+  assert.match(decision,/STRATEGIC PLANNING/);
+  assert.match(decision,/FINAL ASSESSMENT/);
+  assert.match(decision,/DECISION WINDOW/);
+  assert.match(decision,/FINAL COUNTDOWN/);
+  assert.match(decision,/GAMEWEEK LOCKED/);
+  assert.match(decision,/document\.addEventListener\('visibilitychange'/);
+  assert.match(command,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+});
