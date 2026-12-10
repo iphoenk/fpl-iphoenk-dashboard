@@ -18,6 +18,12 @@ test('mobile navigation is a fixed five-column dock without horizontal scrolling
   assert.doesNotMatch(theme,/\.bx-tabs\{[^}]*overflow-x:auto/s);
 });
 
+test('header keeps one readable logo in dark mode without the BARATAYUDA caption',()=>{
+  assert.match(nav,/bxHeader\.innerHTML='<div class="bx-brand"><\/div><div class="bx-theme-host"><\/div>'/);
+  assert.doesNotMatch(nav,/class="bx-eyebrow">BARATAYUDA X/);
+  assert.match(theme,/\[data-theme="dark"\] \.bx-logo\{background:#f7faf8/);
+});
+
 test('More is a scrollable registry-driven bottom sheet',()=>{
   assert.match(nav,/for\(const \[,items\] of menuGroups\)/);
   assert.match(nav,/class="bx-more-sheet" role="dialog"/);
