@@ -1,0 +1,87 @@
+/* BARATAYUDA X — visual transformation (milestone 1).
+   Re-skins the app to the approved dark-teal/mint/gold palette by remapping
+   the existing color custom properties (--bg,--panel,--line,--muted,--text,
+   --lime,--green,--orange,--red) that every panel/card/button/table already
+   uses, and replaces the five stacked legacy navigation surfaces with the
+   single registry-driven bar built by baratayuda-x-nav.js. Loaded last, so
+   these rules win the cascade without !important except where an earlier
+   file's conditional (body.has-team, prefers-color-scheme) rule is already
+   more specific. No markup structure, data binding, or view logic changes. */
+
+:root{
+ --bg:#f0f3ee;--panel:#ffffff;--line:#d2ded5;--muted:#526b60;--text:#172d28;
+ --lime:#176b45;--green:#1f7a4d;--orange:#855a19;--red:#b23b3b;--gold:#855a19;
+}
+[data-theme="dark"]{
+ --bg:#0b1518;--panel:#122327;--line:#284044;--muted:#a3b8b4;--text:#eff5ed;
+ --lime:#92e4b4;--green:#7cd9a5;--orange:#e7c28a;--red:#ff8a82;--gold:#e7c28a;
+}
+
+/* ---- Retire the stacked legacy nav surfaces; baratayuda-x-nav.js is now
+   the one visible navigation control in every theme and breakpoint. Their
+   non-nav side effects (hero stats, titles, summaries) stay wired to the
+   same elements and keep working while hidden. ---- */
+.sidebar,.app-side,.approved-header,.mobile-bottom-nav,.mobile-more,.mobile-more-backdrop,.advanced-menu{
+ display:none!important;
+}
+body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.has-team .footer{
+ margin-left:0!important;
+}
+.shell{display:block!important}
+.main{padding-bottom:28px!important}
+
+/* ---- Unified header + tab bar ---- */
+.bx-header,.bx-tabs{
+ position:sticky;left:0;right:0;z-index:95;background:var(--bg);
+ padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));
+}
+.bx-header{
+ top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px;
+ border-bottom:1px solid var(--line);
+}
+.bx-brand{display:flex;align-items:center;gap:10px}
+.bx-logo{border-radius:7px;flex:none}
+.bx-brand strong{font:700 22px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.5px;color:var(--text);display:block}
+.bx-brand strong em{font-style:normal;color:var(--lime)}
+.bx-eyebrow{display:block;font-size:10px;letter-spacing:2px;font-weight:700;color:var(--lime);text-transform:uppercase}
+.bx-theme-host{display:flex;align-items:center}
+.bx-theme-host .theme-toggle{position:static!important;box-shadow:none;min-width:0}
+
+.bx-tabs{
+ top:calc(60px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;
+ overflow-x:auto;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line);
+ scrollbar-width:none;
+}
+.bx-tabs::-webkit-scrollbar{display:none}
+.bx-tabs button{
+ white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--panel);color:var(--text);
+ border-radius:9px;padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;
+}
+.bx-tabs button.active{border-color:var(--lime);color:var(--lime)}
+.bx-tabs button:hover:not(.active){filter:brightness(1.08)}
+.bx-more{position:relative;flex:none}
+.bx-more summary{
+ list-style:none;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+ border-radius:9px;padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;
+}
+.bx-more summary::-webkit-details-marker{display:none}
+.bx-more-count{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 6px}
+.bx-more[open] summary{border-color:var(--lime);color:var(--lime)}
+.bx-more-grid{
+ position:absolute;right:0;top:calc(100% + 6px);z-index:96;display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));
+ gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 12px 36px #0004;
+ max-height:min(70vh,520px);overflow:auto;
+}
+.bx-more-grid button{text-align:left}
+@media(max-width:700px){
+ .bx-more-grid{grid-template-columns:1fr;left:0;right:0;width:100%}
+}
+
+/* ---- Card/metric treatment closer to the approved mock: slightly larger
+   radius, calmer borders. Structural selectors only — content untouched. ---- */
+.panel{border-radius:15px}
+.stat,.metric{border-radius:15px}
+button.btn,.btn{border-radius:9px}
+
+@media(prefers-reduced-motion:reduce){.bx-tabs,.bx-header{scroll-behavior:auto}}
