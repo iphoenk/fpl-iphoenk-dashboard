@@ -1,0 +1,50 @@
+/* BARATAYUDA X — Command Center visual pass (Milestone 2, step 1).
+
+   Pure presentation. Every panel below already renders real, wired data
+   (decision-first.js's planCard()/pitchCard()/leagueCard() — real Hold/
+   Transfer scenarios, real V6 freshness status, real squad/pitch/finance
+   figures). This file adds the approved prototype's eyebrow section
+   labels and spacing/hierarchy via ::before pseudo-elements only — no DOM
+   node is added or reordered, so nothing here can affect a querySelector,
+   textContent, or structural assertion in the existing spec suite. Panel
+   ORDER (pitch+league side by side, decision gate full-width below) is
+   left exactly as it is; swapping it to the prototype's side-by-side
+   decision-gate+squad-portrait pairing is tracked separately, since several
+   specs assert on the current grid membership and that change needs its
+   own full-suite pass. Loaded last, after baratayuda-x-theme.css. */
+
+.decision-plan,.decision-team,.decision-league{position:relative}
+
+.decision-plan .decision-panel-head::before,
+.decision-team .decision-panel-head::before,
+.decision-league .decision-panel-head::before{
+ display:block;width:100%;font-size:10px;letter-spacing:2px;font-weight:700;
+ color:var(--lime);text-transform:uppercase;margin-bottom:6px;order:-1;
+}
+.decision-plan .decision-panel-head::before{content:"01 / DECISION GATE"}
+.decision-team .decision-panel-head::before{content:"02 / SQUAD PORTRAIT"}
+.decision-league .decision-panel-head::before{content:"03 / MINI-LEAGUE"}
+/* .decision-panel-head is flex (row) by default; forcing the eyebrow onto
+   its own line above the existing title/subtitle without touching their
+   markup needs the head to wrap and the pseudo-element to span full width. */
+.decision-plan .decision-panel-head,
+.decision-team .decision-panel-head,
+.decision-league .decision-panel-head{flex-wrap:wrap}
+.decision-plan .decision-panel-head>*:not(::before),
+.decision-team .decision-panel-head>*:not(::before),
+.decision-league .decision-panel-head>*:not(::before){min-width:0}
+
+/* Visual hierarchy: slightly more generous radius/spacing on the two primary
+   panels (decision gate, squad portrait) so they read as the headline
+   "Command Center" surfaces, matching the approved prototype's larger,
+   calmer card treatment; secondary panels (league, fixtures) stay as-is. */
+.decision-plan,.decision-team{border-radius:16px}
+.decision-plan .decision-scenarios{gap:10px}
+.decision-plan .decision-scenario{border-radius:12px}
+
+/* The approved prototype's "Football intelligence" evidence weighting
+   (last-3-match / opponent / tactics / starting-certainty / own-team-form)
+   is explicitly a fixed reference weighting in that prototype, not a
+   computed score — and no equivalent real weighting exists yet in this
+   codebase to wire it to honestly. Left unbuilt rather than fabricated;
+   tracked in the acceptance matrix. */
