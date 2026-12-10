@@ -68,16 +68,13 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
    stays above the 24px touch-target floor even on the narrowest screens. */
 .bx-header .header-account-actions{flex-shrink:0;min-width:116px}
 
-.bx-tabs{
- display:flex;align-items:center;gap:6px;
- overflow-x:auto;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line);
- scrollbar-width:none;
-}
+.bx-tabs{display:flex;align-items:center;gap:6px;overflow:visible;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .bx-tabs::-webkit-scrollbar{display:none}
 .bx-tabs button{
  white-space:nowrap;flex:none;border:1px solid var(--line);background:var(--panel);color:var(--text);
  border-radius:9px;padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;
 }
+.bx-nav-icon{display:none}
 .bx-tabs button.active{border-color:var(--lime);color:var(--lime)}
 .bx-tabs button:hover:not(.active){filter:brightness(1.08)}
 .bx-more{position:relative;flex:none}
@@ -88,19 +85,42 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 .bx-more summary::-webkit-details-marker{display:none}
 .bx-more-count{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 6px}
 .bx-more[open] summary{border-color:var(--lime);color:var(--lime)}
-.bx-more-grid{
- display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:96;grid-template-columns:repeat(2,minmax(140px,1fr));
- gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 12px 36px #0004;
- max-height:min(70vh,520px);overflow:auto;
-}
+.bx-more-backdrop{display:none}
+.bx-more-sheet{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:96;width:min(560px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 12px 36px #0004}
+.bx-more-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 12px}
+.bx-more-head small{display:block;color:var(--lime);font-size:9px;letter-spacing:1.5px}.bx-more-head strong{display:block;margin-top:3px}
+.bx-more-close{font-size:24px!important;line-height:1!important;padding:7px 11px!important}
+.bx-more-grid{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:7px;max-height:min(65vh,480px);overflow-y:auto;overscroll-behavior:contain}
 /* Only render the panel while the <details> is actually open — without this
    guard the grid's explicit display:grid beats the UA's default
    details:not([open])>*{display:none} rule, so the dropdown would always
    render open and overlap the page even when collapsed. */
-.bx-more[open] .bx-more-grid{display:grid}
-.bx-more-grid button{text-align:left}
+.bx-more[open] .bx-more-sheet{display:block}
+.bx-more-grid button{text-align:left;white-space:normal;display:flex;align-items:center;gap:9px;min-height:48px}
+.bx-feature-icon{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--lime) 15%,transparent);color:var(--lime);font-weight:800}
 @media(max-width:700px){
- .bx-more-grid{grid-template-columns:1fr;left:0;right:0;width:100%}
+ html,body{max-width:100%;overflow-x:hidden}
+ body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ body.bx-sheet-open{overflow:hidden}
+ .bx-nav-wrap{position:relative;z-index:95}
+ .bx-tabs{
+  position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));
+  z-index:100;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px;
+  border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 12px 36px #0007;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+ }
+ .bx-tabs>button,.bx-more>summary{width:100%;min-width:0;min-height:52px;border:0;background:transparent;border-radius:12px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.1;color:var(--muted)}
+ .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
+ .bx-nav-icon{display:block;font-size:19px;line-height:1}
+ .bx-more{position:static;min-width:0}
+ .bx-more-count{display:none}
+ .bx-more-backdrop{position:fixed;display:block;inset:0;z-index:101;background:#0009}
+ .bx-more-sheet{position:fixed;display:none;left:0;right:0;top:auto;bottom:0;z-index:102;width:auto;max-height:min(78dvh,680px);padding:16px max(16px,env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-radius:22px 22px 0 0;border-width:1px 0 0;box-shadow:0 -16px 50px #0008}
+ .bx-more[open] .bx-more-sheet{display:block}
+ .bx-more-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:calc(min(78dvh,680px) - 132px);padding-bottom:4px}
+ .bx-more-grid button{flex-direction:column;justify-content:center;text-align:center;white-space:normal;min-width:0;min-height:82px;padding:8px 4px;font-size:10px;line-height:1.25}
+ .bx-feature-icon{flex-basis:30px;height:30px}
+ .main{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;min-width:0}
+ .page-view,.panel,.decision-panel,.table-wrap{max-width:100%;min-width:0}
 }
 
 /* ---- Card/metric treatment closer to the approved mock: slightly larger
