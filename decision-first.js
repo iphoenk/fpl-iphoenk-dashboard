@@ -19,7 +19,7 @@ function publicFormationEvidence(s,planningGw,name){
   stage.id='decisionFirst';
   stage.className='decision-first';
   stage.setAttribute('aria-label','Current team, selected league and next gameweek');
-  root.querySelector('.team-hero')?.after(stage);
+  root.querySelector('.team-hero')?.before(stage);
   const deep=document.createElement('details');
   deep.className='decision-deep';
   deep.innerHTML='<summary>Additional Overview analysis <span>Player news, formations, fixture runs and scouting</span></summary><div class="decision-deep-content"></div>';
@@ -89,6 +89,62 @@ function publicFormationEvidence(s,planningGw,name){
        leagueStandingsPage(start)>leagueStandingsPage(snapshot.blockStart))return;
     if(direction>0&&current&&leagueStandingsPage(start)===leagueStandingsPage(snapshot.blockStart)&&!leagueBlockRows(rows,start).length)return;
     refreshLeagueSnapshot(currentLeagueId(),start);
+  }
+  function officialNextEvent(now=Date.now()){
+    const future=(state.bootstrap?.events||[]).filter(event=>Number.isFinite(Date.parse(event.deadline_time))&&Date.parse(event.deadline_time)>now).sort((a,b)=>Date.parse(a.deadline_time)-Date.parse(b.deadline_time));
+    return future[0]||state.next||null;
+  }
+  function preparationPhase(seconds){
+    if(seconds<=0)return {key:'locked',label:'GAMEWEEK LOCKED'};
+    if(seconds<3600)return {key:'final',label:'FINAL COUNTDOWN'};
+    if(seconds<21600)return {key:'window',label:'DECISION WINDOW'};
+    if(seconds<86400)return {key:'assessment',label:'FINAL ASSESSMENT'};
+    if(seconds<=172800)return {key:'planning',label:'STRATEGIC PLANNING'};
+    return {key:'early',label:'EARLY PREPARATION'};
+  }
+  function commandCenterCard(){
+    const entry=state.entry||null,picks=state.picks||null,event=officialNextEvent(),history=picks?.entry_history||{};
+    const report=entry&&publicPlan.entryId===Number(entry.id)&&publicPlan.gw===Number(event?.id)?publicPlan.report:null;
+    const account=report?.team_state,scenario=report?.scenarios?.B||report?.scenarios?.A;
+    const deadline=Date.parse(event?.deadline_time||''),seconds=Number.isFinite(deadline)?Math.max(0,Math.ceil((deadline-Date.now())/1000)):null;
+    const phase=seconds===null?{key:'missing',label:'DEADLINE UNAVAILABLE'}:preparationPhase(seconds);
+    const metric=(label,value,note='')=>'<div class="bx-command-metric"><span>'+safeName(label)+'</span><strong>'+safeName(value==null||value===''?'—':value)+'</strong>'+(note?'<small>'+safeName(note)+'</small>':'')+'</div>';
+    const previous=Number(history.previous_overall_rank),rank=Number(entry?.summary_overall_rank??history.overall_rank);
+    const movement=Number.isFinite(previous)&&Number.isFinite(rank)?previous-rank:null;
+    const moneyValue=value=>Number.isFinite(Number(value))?'£'+(Number(value)/10).toFixed(1)+'m':'—';
+    const ft=account?.free_transfers;
+    const sourceStatus=report?.canonical_v12===true?'Canonical V12 verified':report?'Public advisory · non-canonical':publicPlan.loading?'Decision source loading':'Decision source unavailable';
+    const action=scenario?.changes?.length?scenario.changes.map(change=>safeName(change.out.web_name)+' → '+safeName(change.in.web_name)).join(' · '):scenario?'Hold squad · optimize XI':'Open scouting and fixture intelligence';
+    const identity=entry?'<div class="bx-command-identity"><small>01 / COMMAND CENTER</small><h1>'+safeName(entry.name||'FPL Team')+'</h1><p>FPL Entry ID '+safeName(entry.id)+' · Current GW '+safeName(state.gw||'—')+' · Next GW '+safeName(event?.id||'—')+'</p></div>':'<div class="bx-command-identity"><small>01 / COMMAND CENTER</small><h1>Public Football Intelligence</h1><p>Countdown, fixtures and scouting remain available without an FPL Entry ID.</p></div>';
+    const countdown=Number.isFinite(deadline)?'<div class="bx-countdown" data-phase="'+phase.key+'"><div class="bx-countdown-top"><div><small>NEXT GAMEWEEK</small><strong>GW '+safeName(event?.id||'—')+'</strong></div><span id="bxPreparationPhase">'+phase.label+'</span></div><div class="bx-countdown-units" role="timer" aria-label="Time remaining until the next official FPL deadline"><div><strong id="bxDays">00</strong><span>DAYS</span></div><div><strong id="bxHours">00</strong><span>HOURS</span></div><div><strong id="bxMinutes">00</strong><span>MINUTES</span></div><div><strong id="bxSeconds">00</strong><span>SECONDS</span></div></div><p id="bxDeadlineLocal">'+safeName(new Date(deadline).toLocaleString(undefined,{dateStyle:'full',timeStyle:'short'}))+'</p></div>':'<div class="bx-countdown bx-countdown-missing" data-phase="missing"><strong>Official deadline unavailable</strong><p>The Official FPL schedule has not supplied a valid next deadline. Countdown values are not estimated.</p></div>';
+    const metrics=entry?metric('GW points',history.points)+metric('Total points',entry.summary_overall_points??history.total_points)+metric('Overall rank',Number.isFinite(rank)?rank.toLocaleString():null,movement===null?'Rank movement unavailable':movement>0?'↑ '+movement.toLocaleString():movement<0?'↓ '+Math.abs(movement).toLocaleString():'No movement')+metric('Squad value',moneyValue(history.value))+metric('Public bank',moneyValue(history.bank),'Last published GW')+metric('Free transfers',ft==null?'Unavailable':String(ft),ft==null?'Not fabricated':(account?.free_transfers_source||'Public-history reconstruction'))+metric('Available chips','Unavailable','Not exposed by public Entry ID')+metric('Data freshness',state.bootstrap?'Official FPL loaded':'Unavailable'):metric('Target GW',event?.id||'—')+metric('Official deadline',Number.isFinite(deadline)?'Available':'Unavailable')+metric('Fixtures',state.fixtures?.length?'Available':'Loading')+metric('Entry ID','Optional');
+    return '<section class="bx-command-center" aria-labelledby="bxCommandTitle">'+identity+countdown+'<div class="bx-command-metrics">'+metrics+'</div><div class="bx-command-brief"><div><small>AI DECISION BRIEF</small><h2 id="bxCommandTitle">'+safeName(action)+'</h2><p>'+safeName(entry?sourceStatus+' · Facts from Official FPL; projections and assumptions remain labelled.':'Connect a public Entry ID for squad-specific metrics, or continue with fixtures, Universe Scanner and AI Discussion where available.')+'</p></div><div class="bx-command-actions"><button type="button" data-goto="'+(entry?'planning':'fixtures')+'">'+(entry?'Review plan':'View fixtures')+' ↗</button><button type="button" data-goto="universe">Universe Scanner ↗</button></div></div></section>';
+  }
+  function intelligenceSection(){
+    const cards=[
+      ['universe','Universe Scanner','Available','Screen the public player universe'],
+      ['modelinsights','Tactical Intelligence','Available','Review model and match evidence'],
+      ['playercompare','Player Comparison','Available','Compare players side by side'],
+      ['rivals','Rival Radar','MVP','Read public mini-league rivals'],
+      ['transfers','Transfer Lab','Available','Simulate legal transfer ideas'],
+      ['planning','Captaincy Intelligence','Available','Review C and VC scenarios'],
+      ['transfers','Strategy Presets','Available','Apply transfer risk presets'],
+      ['chips','Chip Planner','Available','Plan chips without account mutation']
+    ];
+    return '<section class="bx-intelligence" aria-labelledby="bxIntelligenceTitle"><header><small>03 / FOOTBALL INTELLIGENCE</small><h2 id="bxIntelligenceTitle">Make the next decision</h2><p>Every card opens an implemented dashboard capability. MVP status means the feature is functional but not yet at its complete target depth.</p></header><div class="bx-intelligence-grid">'+cards.map(([view,title,status,copy])=>'<button type="button" data-goto="'+view+'"><span>'+safeName(status)+'</span><strong>'+safeName(title)+'</strong><small>'+safeName(copy)+'</small></button>').join('')+'</div></section>';
+  }
+  function learningSection(){
+    return '<section class="bx-learning" aria-labelledby="bxLearningTitle"><header><small>04 / LEARNING &amp; PERFORMANCE</small><h2 id="bxLearningTitle">Forecast accountability</h2><p>Only settled, pre-deadline forecasts are evaluated. Decision regret remains unavailable until decision snapshots exist.</p></header><div><button type="button" data-goto="accuracy"><strong>Forecast vs actual</strong><span>Historical accuracy and model benchmarking ↗</span></button><button type="button" data-goto="modelinsights"><strong>Model evidence</strong><span>Inspect sources, freshness and data quality ↗</span></button><article><strong>Learning Loop</strong><span>Partial · forecast archive available; decision evaluation not yet captured</span></article></div></section>';
+  }
+  function tickCommandCountdown(){
+    if(document.hidden)return;
+    const event=officialNextEvent(),deadline=Date.parse(event?.deadline_time||'');
+    const root=document.querySelector('.bx-command-center');if(!root||!Number.isFinite(deadline))return;
+    const total=Math.max(0,Math.ceil((deadline-Date.now())/1000)),phase=preparationPhase(total);
+    const values={bxDays:Math.floor(total/86400),bxHours:Math.floor((total%86400)/3600),bxMinutes:Math.floor((total%3600)/60),bxSeconds:total%60};
+    for(const [id,value] of Object.entries(values)){const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,'0');}
+    const phaseEl=document.getElementById('bxPreparationPhase');if(phaseEl)phaseEl.textContent=phase.label;
+    root.querySelector('.bx-countdown')?.setAttribute('data-phase',phase.key);
   }
   function pitchCard(){
     const actualPitch=document.getElementById('pitch'),actualBench=document.getElementById('bench');
@@ -292,9 +348,9 @@ function publicFormationEvidence(s,planningGw,name){
   function renderDecision(){
     if(!stage.isConnected)return;
     const ready=!!(state.entry&&state.picks);
-    stage.hidden=!ready;
-    if(!ready)return;
-    stage.innerHTML='<div class="decision-primary">'+pitchCard()+leagueCard()+'</div>'+decisionFixtureTicker()+planCard();
+    stage.hidden=false;
+    stage.innerHTML=commandCenterCard()+(ready?'<div class="decision-primary">'+pitchCard()+leagueCard()+'</div>'+intelligenceSection()+decisionFixtureTicker()+planCard()+learningSection():intelligenceSection()+decisionFixtureTicker()+learningSection());
+    tickCommandCountdown();
   }
   document.addEventListener('fpl-fixtures-updated',()=>{const current=stage.querySelector('.decision-fixtures');if(current)current.outerHTML=decisionFixtureTicker();});
   const initialHero=updateDashboardHero;
@@ -358,5 +414,7 @@ function publicFormationEvidence(s,planningGw,name){
     if(!e.target.closest?.('#decisionLeagueSwipe')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
     e.preventDefault();changeLeagueBlock(e.key==='ArrowRight'?1:-1);
   });
+  setInterval(tickCommandCountdown,1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderDecision();tickCommandCountdown();}});
   renderDecision();
 })();
