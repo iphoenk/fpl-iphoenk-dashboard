@@ -134,6 +134,8 @@
   if(shell)shell.inert=false;
  }
  bxClosePublicGate();
+ const bxPublicShowView=showView;
+ showView=function(view){bxPublicShowView(view);if(!state.entry)bxClosePublicGate();};
  document.addEventListener('click',e=>{
   if(!e.target.closest?.('#closeConnection')||state.entry)return;
   e.preventDefault();e.stopImmediatePropagation();bxClosePublicGate();
