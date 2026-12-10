@@ -24,6 +24,12 @@
 .sidebar,.app-side,.approved-header,.mobile-bottom-nav,.mobile-more,.mobile-more-backdrop,.advanced-menu{
  display:none!important;
 }
+/* floating-dock.css re-shows .mobile-bottom-nav at narrow widths with
+   `body.has-team:not(.connecting-team) .mobile-bottom-nav{display:grid!important}`,
+   a higher-specificity selector than the blanket rule above, so it wins
+   regardless of file order. Match its specificity here (loaded last) so this
+   rule wins the tie instead. */
+body.has-team:not(.connecting-team) .mobile-bottom-nav{display:none!important}
 body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.has-team .footer{
  margin-left:0!important;
 }
@@ -45,8 +51,9 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 .bx-brand strong{font:700 22px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.5px;color:var(--text);display:block}
 .bx-brand strong em{font-style:normal;color:var(--lime)}
 .bx-eyebrow{display:block;font-size:10px;letter-spacing:2px;font-weight:700;color:var(--lime);text-transform:uppercase}
-.bx-theme-host{display:flex;align-items:center}
-.bx-theme-host .theme-toggle{position:static!important;box-shadow:none;min-width:0}
+.bx-theme-host,.bx-header .header-account-actions{display:flex;align-items:center}
+.bx-header .theme-toggle{position:static!important;box-shadow:none;min-width:0}
+.bx-header .header-account-actions{flex:none}
 
 .bx-tabs{
  top:calc(60px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;
@@ -69,10 +76,15 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 .bx-more-count{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 6px}
 .bx-more[open] summary{border-color:var(--lime);color:var(--lime)}
 .bx-more-grid{
- position:absolute;right:0;top:calc(100% + 6px);z-index:96;display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));
+ display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:96;grid-template-columns:repeat(2,minmax(140px,1fr));
  gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 12px 36px #0004;
  max-height:min(70vh,520px);overflow:auto;
 }
+/* Only render the panel while the <details> is actually open — without this
+   guard the grid's explicit display:grid beats the UA's default
+   details:not([open])>*{display:none} rule, so the dropdown would always
+   render open and overlap the page even when collapsed. */
+.bx-more[open] .bx-more-grid{display:grid}
 .bx-more-grid button{text-align:left}
 @media(max-width:700px){
  .bx-more-grid{grid-template-columns:1fr;left:0;right:0;width:100%}

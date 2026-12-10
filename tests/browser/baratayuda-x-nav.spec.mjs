@@ -8,9 +8,18 @@ import {openOverview,ENTRY_ID} from './harness.mjs';
 // views registered themselves. These tests click the actual nav UI (never
 // page.goto('/#view')) so they fail the same way the old specs failed to.
 
+// 'scout' and 'planner' are pre-existing static page-view divs from the
+// original ui.html sidebar that advanced.js's showView() already redirects
+// to 'labs' and 'transfers' respectively (predates this fix) — they are
+// dead markup, never actually reachable as distinct views under any nav
+// generation (old or new), so they're excluded here rather than given a
+// nav control that would never be used.
+const BX_LEGACY_ALIASED_VIEWS=new Set(['scout','planner']);
+
 test('every registered view has a real, clickable nav control — not just a reachable hash',async({page})=>{
   await openOverview(page,{width:1200});
-  const ids=await page.evaluate(()=>menuGroups.flatMap(([,items])=>items.map(([id])=>id)));
+  const ids=(await page.evaluate(()=>[...document.querySelectorAll('.page-view')].map(el=>el.id.replace(/^view-/,''))))
+    .filter(id=>!BX_LEGACY_ALIASED_VIEWS.has(id));
   expect(ids).toEqual(expect.arrayContaining(['universe','rivals']));
   for(const id of new Set(ids)){
     const direct=page.locator('.bx-tabs > button[data-view="'+id+'"]');
@@ -46,7 +55,7 @@ test('the nav survives on a small mobile viewport with safe-area padding and no 
 test('theme toggle still switches and persists after moving into the new header',async({page})=>{
   await openOverview(page,{width:1200,theme:'dark'});
   const before=await page.evaluate(()=>document.documentElement.dataset.theme);
-  await page.click('.bx-theme-host .theme-toggle');
+  await page.click('.bx-header .theme-toggle');
   const after=await page.evaluate(()=>document.documentElement.dataset.theme);
   expect(after).not.toBe(before);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('fpl-iphoenk-theme')));

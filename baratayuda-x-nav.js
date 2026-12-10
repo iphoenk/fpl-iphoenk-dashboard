@@ -45,14 +45,26 @@
 
  const bxTabs=document.createElement('nav');bxTabs.className='bx-tabs';bxTabs.setAttribute('aria-label','Primary navigation');
 
- function bxRender(){
+ // Build the button markup exactly once. menuGroups is already complete by
+ // the time this file runs (see header comment), so there is nothing to
+ // react to later — and rebuilding on every body[data-view] mutation (which
+ // fires even when the app re-sets the same value, e.g. from a periodic
+ // refresh) would blow away an open <details class="bx-more"> the instant a
+ // user opened "More", since a fresh element always starts closed.
+ function bxBuild(){
   const entries=bxAllEntries();
   const byId=Object.fromEntries(entries);
   const primary=bxPrimaryOrder.filter(id=>byId[id]!==undefined);
   const rest=entries.filter(([id])=>!primary.includes(id));
+  bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'">'+esc(byId[id])+'</button>').join('')
+   +(rest.length?'<details class="bx-more"><summary>More<span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'">'+esc(label)+'</button>').join('')+'</div></details>':'');
+ }
+
+ // Cheap, idempotent: only toggles .active — never touches the DOM structure,
+ // so an open "More" panel survives any number of these calls.
+ function bxSyncActive(){
   const activeView=document.body.dataset.view||'dashboard';
-  bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'"'+(id===activeView?' class="active"':'')+'>'+esc(byId[id])+'</button>').join('')
-   +(rest.length?'<details class="bx-more"><summary>More<span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'"'+(id===activeView?' class="active"':'')+'>'+esc(label)+'</button>').join('')+'</div></details>':'');
+  bxTabs.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));
  }
 
  bxTabs.addEventListener('click',e=>{
@@ -63,12 +75,23 @@
 
  document.body.prepend(bxTabs,bxHeader);
 
- // Reuse the existing theme toggle and its persistence logic (theme.js) rather
- // than duplicating it; just move the element into the new header.
- const existingToggle=document.getElementById('themeToggle');
- if(existingToggle)bxHeader.querySelector('.bx-theme-host').appendChild(existingToggle);
+ // Reuse the existing account/reload/theme controls (theme.js, desktop-shell.js,
+ // dashboard-focus.js) rather than duplicating their logic; move the whole
+ // .header-account-actions group — which already holds the team context
+ // button, #refreshButton, and the theme toggle — into the new header. It
+ // previously lived inside .approved-header, which is now hidden; without
+ // this move #refreshButton and the team-context control would be hidden
+ // along with it (caught by tests/browser/refresh-icon.spec.mjs).
+ const existingActions=document.querySelector('.header-account-actions');
+ const themeHost=bxHeader.querySelector('.bx-theme-host');
+ if(existingActions)themeHost.replaceWith(existingActions);
+ else{
+  const existingToggle=document.getElementById('themeToggle');
+  if(existingToggle)themeHost.appendChild(existingToggle);
+ }
 
  document.body.classList.add('bx-nav-active');
- bxRender();
- new MutationObserver(bxRender).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+ bxBuild();
+ bxSyncActive();
+ new MutationObserver(bxSyncActive).observe(document.body,{attributes:true,attributeFilter:['data-view']});
 })();
