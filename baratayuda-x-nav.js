@@ -140,6 +140,10 @@
   if(!e.target.closest?.('#closeConnection')||state.entry)return;
   e.preventDefault();e.stopImmediatePropagation();bxClosePublicGate();
  },true);
+ document.addEventListener('click',e=>{
+  if(state.entry||!e.target.closest?.('#activeTeamContext,#focusEntry'))return;
+  setTimeout(()=>openConnection(),0);
+ });
  const gate=document.getElementById('connectionGate');
  if(gate)new MutationObserver(()=>{
   const close=document.getElementById('closeConnection');
