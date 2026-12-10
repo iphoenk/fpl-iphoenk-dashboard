@@ -9,7 +9,8 @@ for(const [view,label] of primaryViews){const b=navButtons.find(b=>b.dataset.vie
 const advancedMenu=document.createElement('details');advancedMenu.className='advanced-menu';advancedMenu.innerHTML='<summary>More tools</summary>';
 navButtons.filter(b=>!primaryViews.some(([v])=>v===b.dataset.view)).forEach(b=>advancedMenu.append(b));nav.append(advancedMenu);
 const bottomNav=document.createElement('nav');bottomNav.className='mobile-bottom-nav';bottomNav.setAttribute('aria-label','Mobile navigation');
-bottomNav.innerHTML=[['dashboard','Overview','i-grid'],['tim','My Team','i-shirt'],['transfers','Transfers','i-compare'],['liga','League','i-cup'],['more','More','i-scout']].map(([view,label,icon])=>'<button type="button" data-mobile-view="'+view+'"><svg class="icon"><use href="#'+icon+'"/></svg><span>'+label+'</span></button>').join('');document.body.append(bottomNav);
+const dockIcons={dashboard:'<path d="M4 10.5 12 4l8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z"/><path d="M9 20v-6h6v6"/>',tim:'<path d="m8 5 4-2 4 2 3 1.5-2 4V20H7v-9.5l-2-4z"/><path d="M9 4.5a3 3 0 0 0 6 0"/>',transfers:'<path d="M4 8h14"/><path d="m15 5 3 3-3 3"/><path d="M20 16H6"/><path d="m9 13-3 3 3 3"/>',liga:'<path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 12v4M8 20h8M9 16h6"/>',more:'<circle cx="5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.3" fill="currentColor" stroke="none"/>'};
+bottomNav.innerHTML=[['dashboard','Home'],['tim','My Team'],['transfers','Transfers'],['liga','League'],['more','More']].map(([view,label])=>'<button type="button" data-mobile-view="'+view+'" aria-label="'+label+'"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+dockIcons[view]+'</svg><span>'+label+'</span></button>').join('');document.body.append(bottomNav);
 const moreBackdrop=document.createElement('div');moreBackdrop.className='mobile-more-backdrop hidden';moreBackdrop.setAttribute('aria-hidden','true');document.body.append(moreBackdrop);
 const moreSheet=document.createElement('section');moreSheet.className='mobile-more hidden';moreSheet.setAttribute('role','dialog');moreSheet.setAttribute('aria-modal','true');moreSheet.setAttribute('aria-labelledby','moreToolsTitle');moreSheet.setAttribute('aria-hidden','true');
 moreSheet.innerHTML='<div class="more-head"><div><h2 id="moreToolsTitle">More tools</h2><p>Explore your FPL insights</p></div><button type="button" class="btn more-close" id="closeMore" aria-label="Close tools">Close ✕</button></div>'+primaryViews.filter(([v])=>['fixtures','labs','watchlist'].includes(v)).map(([v,l])=>'<button type="button" class="btn" data-goto="'+v+'">'+l+'</button>').join('')+navButtons.filter(b=>!primaryViews.some(([v])=>v===b.dataset.view)).map(b=>'<button type="button" class="btn" data-goto="'+b.dataset.view+'">'+esc(b.textContent.trim())+'</button>').join('');document.body.append(moreSheet);
@@ -84,8 +85,8 @@ const connectedLeagueOptions=renderLeagueOptions;renderLeagueOptions=function(){
   closeConnection();renderDashboardOverview();ensureLeagueOnEntry();
  }
 };
-const connectedShowView=showView;showView=function(view){
- connectedShowView(view);setMoreOpen(false);if(!state.entry)openConnection();else ensureLeagueOnEntry();
+const connectedShowView=showView;showView=function(view,options){
+ connectedShowView(view,options);setMoreOpen(false);if(!state.entry)openConnection();else ensureLeagueOnEntry();
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.mobileView){if(b.dataset.mobileView==='more')setMoreOpen(moreSheet.classList.contains('hidden'));else showView(b.dataset.mobileView);}
