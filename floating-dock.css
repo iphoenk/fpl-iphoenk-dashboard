@@ -50,10 +50,11 @@
   body.has-team:not(.connecting-team) .mobile-bottom-nav button .icon {
     display:block;
     flex:none;
-    width:19px;
-    height:19px;
+    width:20px;
+    height:20px;
     stroke:currentColor;
-    stroke-width:1.8;
+    stroke-width:1.7;
+    vector-effect:non-scaling-stroke;
   }
   body.has-team:not(.connecting-team) .mobile-bottom-nav button.active {
     color:#087755!important;
@@ -77,6 +78,32 @@
     border-radius:18px;
     background:var(--panel);
     box-shadow:0 18px 46px rgba(9,31,23,.18);
+  }
+  body.has-team .mobile-more > .more-tool.btn[data-goto] {
+    display:flex!important;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    min-height:52px;
+    padding:9px 11px!important;
+    text-align:left;
+  }
+  body.has-team .mobile-more .more-tool-icon {
+    display:block;
+    flex:0 0 34px;
+    width:34px;
+    height:34px;
+    padding:7px;
+    box-sizing:border-box;
+    border-radius:10px;
+    background:color-mix(in srgb,var(--lime) 11%,var(--panel));
+    color:#087755;
+    stroke-width:1.7;
+  }
+  body.has-team .mobile-more .more-tool span {
+    min-width:0;
+    font-weight:650;
+    line-height:1.25;
   }
   body.has-team .main {
     padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;
@@ -108,6 +135,10 @@
     background:#183f35!important;
     color:#75e2b6!important;
     border-color:#285f50!important;
+  }
+  html[data-theme="dark"] body.has-team .mobile-more .more-tool-icon {
+    background:#183f35;
+    color:#75e2b6;
   }
 }
 @media(prefers-reduced-motion:reduce) {
