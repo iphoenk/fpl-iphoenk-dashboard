@@ -36,21 +36,29 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 .shell{display:block!important}
 .main{padding-bottom:28px!important}
 
-/* ---- Unified header + tab bar ---- */
+/* ---- Unified header + tab bar ----
+   One sticky wrapper holding both, so they stack in normal flow instead of
+   each being independently `position:sticky` with a guessed pixel gap
+   between them (see the comment in baratayuda-x-nav.js). Whatever height
+   .bx-header actually renders at — which varies with the device's real
+   safe-area-inset-top/notch — .bx-tabs simply follows directly beneath it;
+   there is nothing left to get out of sync. */
+.bx-nav-wrap{position:sticky;top:0;left:0;right:0;z-index:95;background:var(--bg)}
 .bx-header,.bx-tabs{
- position:sticky;left:0;right:0;z-index:95;background:var(--bg);
  padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));
 }
 .bx-header{
- top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
  padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px;
  border-bottom:1px solid var(--line);
 }
 .bx-brand{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:1;overflow:hidden}
-.bx-logo{border-radius:7px;flex:none}
+/* The actual FPL iphoenk logo stays the prominent brand mark — sized like it
+   was in approved-layout.css (clamp(128px,40vw,170px) on mobile, 230px on
+   desktop), not shrunk to a small icon. height:auto keeps its own aspect
+   ratio; width is the constraint so it never forces the header taller. */
+.bx-logo{width:clamp(110px,32vw,170px);height:auto;flex:none}
 .bx-brand-text{min-width:0;overflow:hidden}
-.bx-brand strong{font:700 22px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.5px;color:var(--text);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bx-brand strong em{font-style:normal;color:var(--lime)}
 .bx-eyebrow{display:block;font-size:10px;letter-spacing:2px;font-weight:700;color:var(--lime);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bx-theme-host,.bx-header .header-account-actions{display:flex;align-items:center}
 .bx-header .theme-toggle{position:static!important;box-shadow:none;min-width:0}
@@ -61,7 +69,7 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 .bx-header .header-account-actions{flex-shrink:0;min-width:116px}
 
 .bx-tabs{
- top:calc(60px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;
+ display:flex;align-items:center;gap:6px;
  overflow-x:auto;padding-top:8px;padding-bottom:8px;border-bottom:1px solid var(--line);
  scrollbar-width:none;
 }
