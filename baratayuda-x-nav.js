@@ -50,17 +50,10 @@
  const bxNavWrap=document.createElement('div');bxNavWrap.className='bx-nav-wrap';
  const bxHeader=document.createElement('div');bxHeader.className='bx-header';
  const bxLogoSrc=document.querySelector('.approved-brand img')?.getAttribute('src')||'';
- // .bx-brand-text stacks the eyebrow above the wordmark (two-line lockup).
- // Without this wrapper both were direct flex children of the row-flex
- // .bx-brand, so they sat side by side instead of stacked — inflating the
- // brand to ~295px at 393px width and squeezing .header-account-actions
- // (refresh/team-context/theme toggle) down to a 20px-wide button, below
- // the 24px touch-target floor (caught by d10-acceptance.spec.mjs).
  // The real FPL iphoenk logo (reused from .approved-brand) is the brand mark
- // — kept at its own prominent size, never shrunk into a small icon beside a
- // competing text wordmark. "BARATAYUDA" stays only as a small caption under
- // it, matching the existing logo's own role in approved-layout.js.
- bxHeader.innerHTML='<div class="bx-brand"><div class="bx-brand-text"><small class="bx-eyebrow">BARATAYUDA X</small></div></div><div class="bx-theme-host"></div>';
+ // and the only visible header branding. Keeping the header to one mark gives
+ // the account controls enough room on narrow iPhones without truncation.
+ bxHeader.innerHTML='<div class="bx-brand"></div><div class="bx-theme-host"></div>';
  if(bxLogoSrc){
   const img=document.createElement('img');img.src=bxLogoSrc;img.alt='FPL iphoenk';img.className='bx-logo';
   bxHeader.querySelector('.bx-brand').prepend(img);

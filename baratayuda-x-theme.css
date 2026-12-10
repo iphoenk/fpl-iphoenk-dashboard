@@ -58,8 +58,10 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
    desktop), not shrunk to a small icon. height:auto keeps its own aspect
    ratio; width is the constraint so it never forces the header taller. */
 .bx-logo{width:clamp(110px,32vw,170px);height:auto;flex:none}
-.bx-brand-text{min-width:0;overflow:hidden}
-.bx-eyebrow{display:block;font-size:10px;letter-spacing:2px;font-weight:700;color:var(--lime);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The source wordmark uses dark navy lettering. Preserve its brand colours
+   and give it a light contrast plate in dark mode instead of recolouring it
+   with a filter, which makes the green mark muddy and the tagline illegible. */
+[data-theme="dark"] .bx-logo{background:#f7faf8;border-radius:9px;padding:5px 7px;box-shadow:0 0 0 1px #ffffff1f}
 .bx-theme-host,.bx-header .header-account-actions{display:flex;align-items:center}
 .bx-header .theme-toggle{position:static!important;box-shadow:none;min-width:0}
 /* flex-shrink:0 (not the old flex:none, which also zeroed flex-grow and had
