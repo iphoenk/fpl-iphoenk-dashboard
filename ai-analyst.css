@@ -45,7 +45,8 @@ body.ai-analyst-open .ai-analyst-fab{display:none}
 .ai-analyst-input-row button:disabled{opacity:.6;cursor:default}
 
 @media (max-width:600px){
- .ai-analyst-fab{right:14px;bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+ .ai-analyst-fab{right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));padding:10px 12px;font-size:11px;box-shadow:0 7px 20px rgba(0,30,20,.2)}
+ .ai-analyst-fab svg{width:17px;height:17px}
  .ai-analyst-panel{
   right:0;left:0;bottom:0;top:auto;width:100%;max-width:100%;height:var(--ai-panel-height,100dvh);max-height:100dvh;border-radius:0;
  }

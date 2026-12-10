@@ -21,6 +21,6 @@ test('AI discussion exposes grounded prompt starters and active context',()=>{
 });
 
 test('mobile AI control clears the navigation and respects dynamic viewport height',()=>{
- assert.match(css,/bottom:calc\(94px \+ env\(safe-area-inset-bottom/);
+ assert.match(css,/bottom:calc\(78px \+ env\(safe-area-inset-bottom/);
  assert.match(css,/height:var\(--ai-panel-height,100dvh\)/);
 });
