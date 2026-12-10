@@ -46,14 +46,19 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px;
  border-bottom:1px solid var(--line);
 }
-.bx-brand{display:flex;align-items:center;gap:10px}
+.bx-brand{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:1;overflow:hidden}
 .bx-logo{border-radius:7px;flex:none}
-.bx-brand strong{font:700 22px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.5px;color:var(--text);display:block}
+.bx-brand-text{min-width:0;overflow:hidden}
+.bx-brand strong{font:700 22px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:-.5px;color:var(--text);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bx-brand strong em{font-style:normal;color:var(--lime)}
-.bx-eyebrow{display:block;font-size:10px;letter-spacing:2px;font-weight:700;color:var(--lime);text-transform:uppercase}
+.bx-eyebrow{display:block;font-size:10px;letter-spacing:2px;font-weight:700;color:var(--lime);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bx-theme-host,.bx-header .header-account-actions{display:flex;align-items:center}
 .bx-header .theme-toggle{position:static!important;box-shadow:none;min-width:0}
-.bx-header .header-account-actions{flex:none}
+/* flex-shrink:0 (not the old flex:none, which also zeroed flex-grow and had
+   no effect on min-width:auto) so this group never gives up space to the
+   brand; min-width guarantees every child (refresh/team-context/toggle)
+   stays above the 24px touch-target floor even on the narrowest screens. */
+.bx-header .header-account-actions{flex-shrink:0;min-width:116px}
 
 .bx-tabs{
  top:calc(60px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;

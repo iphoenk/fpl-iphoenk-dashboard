@@ -37,7 +37,13 @@
 
  const bxHeader=document.createElement('div');bxHeader.className='bx-header';
  const bxLogoSrc=document.querySelector('.approved-brand img')?.getAttribute('src')||'';
- bxHeader.innerHTML='<div class="bx-brand"><span class="bx-eyebrow">FPL INTELLIGENCE</span><strong>BARATAYUDA<em>.</em></strong></div><div class="bx-theme-host"></div>';
+ // .bx-brand-text stacks the eyebrow above the wordmark (two-line lockup).
+ // Without this wrapper both were direct flex children of the row-flex
+ // .bx-brand, so they sat side by side instead of stacked — inflating the
+ // brand to ~295px at 393px width and squeezing .header-account-actions
+ // (refresh/team-context/theme toggle) down to a 20px-wide button, below
+ // the 24px touch-target floor (caught by d10-acceptance.spec.mjs).
+ bxHeader.innerHTML='<div class="bx-brand"><div class="bx-brand-text"><span class="bx-eyebrow">FPL INTELLIGENCE</span><strong>BARATAYUDA<em>.</em></strong></div></div><div class="bx-theme-host"></div>';
  if(bxLogoSrc){
   const img=document.createElement('img');img.src=bxLogoSrc;img.alt='FPL iphoenk';img.width=28;img.height=28;img.className='bx-logo';
   bxHeader.querySelector('.bx-brand').prepend(img);
