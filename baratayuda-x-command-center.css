@@ -50,6 +50,8 @@
    tracked in the acceptance matrix. */
 
 .bx-command-center,.bx-intelligence,.bx-learning{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(14px,2vw,22px);min-width:0;overflow:hidden}
+body[data-view=dashboard] .decision-first{display:flex!important;flex-direction:column!important;gap:var(--decision-gap)!important}
+body[data-view=dashboard] .decision-primary{display:grid!important;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)!important;gap:var(--decision-gap)!important}
 .bx-command-identity small,.bx-intelligence>header small,.bx-learning>header small,.bx-command-brief>div>small{display:block;color:var(--lime);font-size:10px;font-weight:800;letter-spacing:2px}
 .bx-command-identity h1{font-size:clamp(25px,4vw,40px);line-height:1.05;margin:7px 0 5px;overflow-wrap:anywhere}
 .bx-command-identity p,.bx-intelligence>header p,.bx-learning>header p,.bx-command-brief p{color:var(--muted);font-size:12px;line-height:1.55;margin:0}
@@ -83,5 +85,6 @@
  .bx-command-brief{align-items:stretch;flex-direction:column}.bx-command-actions{display:grid;grid-template-columns:1fr 1fr}.bx-command-actions button{white-space:normal}
  .bx-intelligence-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.bx-intelligence-grid button{min-height:105px;padding:9px}
  .bx-learning>div{grid-template-columns:1fr}
+ body[data-view=dashboard] .decision-primary{grid-template-columns:minmax(0,1fr)!important}
 }
 @media(max-width:340px){.bx-command-metrics{grid-template-columns:1fr}.bx-intelligence-grid{grid-template-columns:1fr 1fr}.bx-countdown-units span{letter-spacing:0;font-size:7px}}
