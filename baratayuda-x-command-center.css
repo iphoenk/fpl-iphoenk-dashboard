@@ -117,7 +117,7 @@ body[data-view=dashboard] .decision-primary{display:grid!important;grid-template
  .bx-command-identity h1{font-size:20px!important;line-height:1.12;margin:4px 0 2px!important}
  .bx-command-identity p{font-size:10px;line-height:1.35}
  .bx-countdown{display:block!important;margin-top:9px!important;padding:0!important;border-radius:10px!important;overflow:hidden}
- .bx-countdown>summary{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:7px;min-height:42px;padding:7px 9px;list-style:none;cursor:pointer}
+ .bx-countdown>summary{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:7px;min-height:44px;padding:7px 9px;list-style:none;cursor:pointer}
  .bx-countdown>summary::-webkit-details-marker{display:none}
  .bx-countdown>summary>strong{font-size:13px;white-space:nowrap}
  .bx-countdown>summary>span{font-size:11px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -136,5 +136,5 @@ body[data-view=dashboard] .decision-primary{display:grid!important;grid-template
  .bx-command-brief{margin-top:8px!important;padding:10px!important;gap:8px!important;border-radius:11px!important}
  .bx-command-brief>div>small{font-size:8px;letter-spacing:1.3px}.bx-command-brief h2{margin:4px 0 0;font-size:15px!important;line-height:1.25}
  .bx-command-brief p{display:none}
- .bx-command-actions{grid-template-columns:1fr 1fr!important;gap:5px}.bx-command-actions button{min-height:36px;padding:6px!important;font-size:10px}
+ .bx-command-actions{grid-template-columns:1fr 1fr!important;gap:5px}.bx-command-actions button{min-height:44px;padding:6px!important;font-size:10px}
 }
