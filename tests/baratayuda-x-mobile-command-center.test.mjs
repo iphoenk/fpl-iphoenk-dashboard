@@ -36,6 +36,15 @@ test('More is a scrollable registry-driven bottom sheet',()=>{
   assert.match(theme,/\.bx-more-grid\{[^}]*overflow-y:auto/s);
 });
 
+test('mobile feature navigation stays in the app shell with a compact back control',()=>{
+  assert.match(nav,/className='bx-view-back'/);
+  assert.match(nav,/const bxViewStack=\[\]/);
+  assert.match(nav,/more\?\.classList\.toggle\('active',overflowActive\)/);
+  assert.match(theme,/\.bx-more\.active>summary/);
+  assert.match(theme,/\.bx-view-back\{display:flex/);
+  assert.doesNotMatch(decision,/\['ai','Diskusi AI'/);
+});
+
 test('Command Center is first and public-safe',()=>{
   assert.ok(decision.indexOf('commandCenterCard()')<decision.indexOf("pitchCard()+leagueCard()"));
   assert.match(decision,/01 \/ COMMAND CENTER/);
