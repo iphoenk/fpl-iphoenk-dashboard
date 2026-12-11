@@ -6,10 +6,9 @@ const decision=readFileSync(new URL('../decision-first.js',import.meta.url),'utf
 const ai=readFileSync(new URL('../ai-analyst-ui.js',import.meta.url),'utf8');
 const css=readFileSync(new URL('../ai-analyst.css',import.meta.url),'utf8');
 
-test('decision workspace promotes four functional tasks and preserves advanced tools',()=>{
- for(const label of ['Diskusi AI','Player Explorer','Price Watch','Mini-League','Universe Scanner','Transfer Lab','Chip Planner'])assert.match(decision,new RegExp(label));
- assert.match(decision,/data-open-ai/);
- assert.match(decision,/open-ai-analyst/);
+test('decision workspace promotes three compact tasks and leaves AI to the single floating control',()=>{
+ for(const label of ['Player Explorer','Price Watch','Mini-League','Universe Scanner','Transfer Lab','Chip Planner'])assert.match(decision,new RegExp(label));
+ assert.doesNotMatch(decision,/\['ai','Diskusi AI'/);
  assert.match(decision,/bx-intelligence-more/);
 });
 
