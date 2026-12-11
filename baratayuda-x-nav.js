@@ -82,6 +82,8 @@
  }
 
  const bxTabs=document.createElement('nav');bxTabs.className='bx-tabs';bxTabs.setAttribute('aria-label','Primary navigation');
+ const bxTaskbar=document.createElement('nav');bxTaskbar.className='bx-mobile-taskbar';bxTaskbar.setAttribute('aria-label','Quick dashboard tools');
+ bxTaskbar.innerHTML='<button type="button" data-task-view="dashboard">'+bxIcon('dashboard')+'<span>Home</span></button><button type="button" data-task-view="labs">'+bxIcon('modelinsights')+'<span>Projections</span></button><button type="button" data-task-view="market">'+bxIcon('market')+'<span>Price Watch</span></button><button type="button" data-task-view="liga">'+bxIcon('liga')+'<span>Standings</span></button><button type="button" data-open-tools="true">'+bxIcon('more')+'<span>Tools</span></button>';
 
  // Build the button markup exactly once. menuGroups is already complete by
  // the time this file runs (see header comment), so there is nothing to
@@ -94,8 +96,9 @@
   const byId=Object.fromEntries(entries);
   const primary=bxPrimaryOrder.filter(id=>byId[id]!==undefined);
   const rest=entries.filter(([id])=>!primary.includes(id));
+  const mobilePrimary=entries.filter(([id])=>['tim','transfers'].includes(id));
   bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'" aria-label="'+esc(bxPrimaryLabels[id]||byId[id])+'"><span class="bx-nav-icon">'+bxIcon(id)+'</span><span>'+esc(bxPrimaryLabels[id]||byId[id])+'</span></button>').join('')
-   +(rest.length?'<details class="bx-more"><summary aria-label="More features"><span class="bx-nav-icon">'+bxIcon('more')+'</span><span>More</span><span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-backdrop" aria-hidden="true"></div><div class="bx-more-sheet" role="dialog" aria-label="All dashboard features"><div class="bx-more-head"><div><small>TOOLS</small><strong>More features</strong></div><button type="button" class="bx-more-close" aria-label="Close feature menu">×</button></div><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+bxIcon(id)+'</span><span>'+esc(label)+'</span><i aria-hidden="true">›</i></button>').join('')+'</div></div></details>':'');
+   +(rest.length?'<details class="bx-more"><summary aria-label="More features"><span class="bx-nav-icon">'+bxIcon('more')+'</span><span>More</span><span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-backdrop" aria-hidden="true"></div><div class="bx-more-sheet" role="dialog" aria-label="All dashboard features"><div class="bx-more-head"><div><small>TOOLS</small><strong>More features</strong></div><button type="button" class="bx-more-close" aria-label="Close feature menu">×</button></div><div class="bx-more-grid">'+mobilePrimary.map(([id,label])=>'<button class="bx-mobile-only" type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+bxIcon(id)+'</span><span>'+esc(label)+'</span><i aria-hidden="true">›</i></button>').join('')+rest.map(([id,label])=>'<button type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+bxIcon(id)+'</span><span>'+esc(label)+'</span><i aria-hidden="true">›</i></button>').join('')+'</div></div></details>':'');
  }
 
  // Cheap, idempotent: only toggles .active — never touches the DOM structure,
@@ -108,6 +111,7 @@
   more?.classList.toggle('active',overflowActive);
   const summary=more?.querySelector('summary');
   if(summary)summary.setAttribute('aria-current',overflowActive?'page':'false');
+  bxTaskbar.querySelectorAll('[data-task-view]').forEach(b=>b.classList.toggle('active',b.dataset.taskView===activeView));
   bxUpdateBack();
  }
 
@@ -143,6 +147,12 @@
   showView(b.dataset.view);
   bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');
  });
+ bxTaskbar.addEventListener('click',e=>{
+  const tools=e.target.closest('[data-open-tools]');
+  if(tools){bxTabs.querySelector('.bx-more')?.setAttribute('open','');return;}
+  const button=e.target.closest('[data-task-view]');if(!button)return;
+  showView(button.dataset.taskView);
+ });
  bxTabs.addEventListener('toggle',e=>{
   if(!e.target.matches?.('.bx-more'))return;
   document.body.classList.toggle('bx-sheet-open',e.target.open);
@@ -154,6 +164,7 @@
  bxNavWrap.append(bxHeader,bxTabs);
  document.body.prepend(bxNavWrap);
  document.querySelector('.main')?.prepend(bxBack);
+ document.querySelector('.main')?.prepend(bxTaskbar);
 
  // Reuse the existing account/reload/theme controls (theme.js, desktop-shell.js,
  // dashboard-focus.js) rather than duplicating their logic; move the whole
