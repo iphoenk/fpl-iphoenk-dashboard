@@ -61,3 +61,16 @@ test('theme toggle still switches and persists after moving into the new header'
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('fpl-iphoenk-theme')));
   expect(saved).toBe(after);
 });
+
+test('mobile feature views keep the dock and provide an in-app back path',async({page})=>{
+  await openOverview(page,{width:390,height:844});
+  await page.click('.bx-more summary');
+  await page.click('.bx-more-grid button[data-view="market"]');
+  await expect(page.locator('#view-market')).toBeVisible();
+  await expect(page.locator('.bx-tabs')).toBeVisible();
+  await expect(page.locator('.bx-more')).toHaveClass(/active/);
+  await expect(page.locator('.bx-view-back')).toBeVisible();
+  await page.click('.bx-view-back');
+  await expect(page.locator('#view-dashboard')).toBeVisible();
+  await expect(page.locator('.bx-view-back')).toBeHidden();
+});

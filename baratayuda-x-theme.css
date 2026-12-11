@@ -117,6 +117,7 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  }
  .bx-tabs>button,.bx-more>summary{width:100%;min-width:0;min-height:52px;border:0;background:transparent;border-radius:12px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.1;color:var(--muted)}
  .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
+ .bx-more.active>summary{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
  .bx-nav-icon{display:grid;place-items:center;width:22px;height:22px;line-height:1}
  .bx-more{position:static;min-width:0}
  .bx-more-count{display:none}
@@ -127,8 +128,14 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  .bx-more-grid button{flex-direction:column;justify-content:center;text-align:center;white-space:normal;min-width:0;min-height:82px;padding:8px 4px;font-size:10px;line-height:1.25}
  .bx-feature-icon{flex-basis:30px;height:30px}
  .main{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;min-width:0}
+ .bx-view-back{display:flex;align-items:center;gap:6px;width:max-content;min-height:44px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);font:inherit;font-size:11px;cursor:pointer}
+ .bx-view-back[hidden]{display:none}
+ .bx-view-back svg{width:18px;height:18px;color:var(--lime)}
+ .bx-view-back strong{color:var(--text);font-size:11px}
  .page-view,.panel,.decision-panel,.table-wrap{max-width:100%;min-width:0}
 }
+.bx-view-back{display:none}
+@media(max-width:700px){.bx-view-back{display:flex}.bx-view-back[hidden]{display:none}}
 
 /* ---- Card/metric treatment closer to the approved mock: slightly larger
    radius, calmer borders. Structural selectors only — content untouched. ---- */

@@ -88,7 +88,39 @@
  function bxSyncActive(){
   const activeView=document.body.dataset.view||'dashboard';
   bxTabs.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));
+  const more=bxTabs.querySelector('.bx-more');
+  const overflowActive=!bxPrimaryOrder.includes(activeView);
+  more?.classList.toggle('active',overflowActive);
+  const summary=more?.querySelector('summary');
+  if(summary)summary.setAttribute('aria-current',overflowActive?'page':'false');
+  bxUpdateBack();
  }
+
+ // Mobile views behave as panels inside one app shell. Keep a small in-app
+ // history so users never have to hunt for the browser back button after
+ // opening Price Watch, Transfers or a feature from More.
+ const bxViewStack=[];
+ const bxScrollByView=new Map();
+ let bxObservedView=document.body.dataset.view||'dashboard';
+ let bxBackNavigation=false;
+ const bxBack=document.createElement('button');
+ bxBack.type='button';bxBack.className='bx-view-back';bxBack.hidden=true;
+ bxBack.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Back</span><strong></strong>';
+ function bxViewLabel(view){return bxPrimaryLabels[view]||Object.fromEntries(bxAllEntries())[view]||'Home';}
+ function bxUpdateBack(){
+  const view=document.body.dataset.view||'dashboard';
+  bxBack.hidden=view==='dashboard';
+  bxBack.querySelector('strong').textContent=bxViewLabel(view);
+  bxBack.setAttribute('aria-label','Back from '+bxViewLabel(view));
+ }
+ bxBack.addEventListener('click',()=>{
+  const current=document.body.dataset.view||'dashboard';
+  bxScrollByView.set(current,window.scrollY);
+  const target=bxViewStack.pop()||'dashboard';
+  bxBackNavigation=true;
+  showView(target);
+  requestAnimationFrame(()=>window.scrollTo({top:bxScrollByView.get(target)||0,left:0,behavior:'instant'}));
+ });
 
  bxTabs.addEventListener('click',e=>{
   if(e.target.closest('.bx-more-close')){bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');return;}
@@ -106,6 +138,7 @@
 
  bxNavWrap.append(bxHeader,bxTabs);
  document.body.prepend(bxNavWrap);
+ document.querySelector('.main')?.prepend(bxBack);
 
  // Reuse the existing account/reload/theme controls (theme.js, desktop-shell.js,
  // dashboard-focus.js) rather than duplicating their logic; move the whole
@@ -151,5 +184,13 @@
  }).observe(gate,{attributes:true,attributeFilter:['class']});
  bxBuild();
  bxSyncActive();
- new MutationObserver(bxSyncActive).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+ new MutationObserver(()=>{
+  const next=document.body.dataset.view||'dashboard';
+  if(next!==bxObservedView){
+   bxScrollByView.set(bxObservedView,window.scrollY);
+   if(!bxBackNavigation&&bxViewStack.at(-1)!==bxObservedView)bxViewStack.push(bxObservedView);
+   bxBackNavigation=false;bxObservedView=next;
+  }
+  bxSyncActive();
+ }).observe(document.body,{attributes:true,attributeFilter:['data-view']});
 })();
