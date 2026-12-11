@@ -8,19 +8,17 @@ const theme=read('baratayuda-x-theme.css');
 const decision=read('decision-first.js');
 const command=read('baratayuda-x-command-center.css');
 
-test('mobile navigation combines a signature compact dock with an in-flow tool switcher',()=>{
+test('mobile navigation uses the signature compact dock as its only menu',()=>{
   assert.match(nav,/const bxPrimaryOrder=\['dashboard','tim','transfers','liga'\]/);
   assert.match(nav,/<span>More<\/span>/);
   assert.match(nav,/class="bx-nav-svg"/);
   assert.doesNotMatch(nav,/tim:'♟'/);
   assert.doesNotMatch(nav,/liga:'♛'/);
   assert.match(theme,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
-  assert.match(nav,/className='bx-mobile-taskbar'/);
-  assert.match(nav,/data-task-view="market"/);
-  assert.match(nav,/data-open-tools="true"/);
+  assert.doesNotMatch(nav,/bx-mobile-taskbar|Quick dashboard tools/);
   assert.match(theme,/\.bx-tabs\{position:fixed;left:max\(8px,env\(safe-area-inset-left\)\)/);
   assert.match(theme,/min-height:54px!important/);
-  assert.match(theme,/\.bx-mobile-taskbar\{display:grid/);
+  assert.doesNotMatch(theme,/\.bx-mobile-taskbar/);
   assert.match(theme,/html,body\{max-width:100%;overflow-x:hidden\}/);
   assert.match(theme,/fill:none!important;stroke:currentColor!important/);
   assert.doesNotMatch(theme,/\.bx-tabs\{[^}]*overflow-x:auto/s);
@@ -45,12 +43,11 @@ test('More is a scrollable registry-driven bottom sheet',()=>{
   assert.match(nav,/universe:'<circle/);
 });
 
-test('mobile feature navigation stays in the app shell with a compact back control',()=>{
-  assert.match(nav,/className='bx-view-back'/);
-  assert.match(nav,/const bxViewStack=\[\]/);
+test('mobile feature navigation stays in one app shell and returns through the dock',()=>{
+  assert.doesNotMatch(nav,/bx-view-back|bxViewStack/);
   assert.match(nav,/more\?\.classList\.toggle\('active',overflowActive\)/);
   assert.match(theme,/\.bx-more\.active>summary/);
-  assert.match(theme,/\.bx-view-back\{display:flex/);
+  assert.doesNotMatch(theme,/\.bx-view-back/);
   assert.doesNotMatch(decision,/\['ai','Diskusi AI'/);
 });
 
