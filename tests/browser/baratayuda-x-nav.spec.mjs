@@ -62,16 +62,15 @@ test('theme toggle still switches and persists after moving into the new header'
   expect(saved).toBe(after);
 });
 
-test('mobile quick tools replace content below and provide an in-app back path',async({page})=>{
+test('mobile dock replaces content in the same shell and returns through Home',async({page})=>{
   await openOverview(page,{width:390,height:844});
   await page.click('.bx-more summary');
   await page.click('.bx-more-grid button[data-view="market"]');
   await expect(page.locator('#view-market')).toBeVisible();
   await expect(page.locator('.bx-mobile-taskbar')).toHaveCount(0);
   await expect(page.locator('.bx-more')).toHaveClass(/active/);
-  await expect(page.locator('.bx-more')).toHaveClass(/active/);
-  await expect(page.locator('.bx-view-back')).toBeVisible();
-  await page.click('.bx-view-back');
+  await expect(page.locator('.bx-view-back')).toHaveCount(0);
+  await page.click('.bx-tabs button[data-view="dashboard"]');
   await expect(page.locator('#view-dashboard')).toBeVisible();
-  await expect(page.locator('.bx-view-back')).toBeHidden();
+  await expect(page.locator('.bx-tabs button[data-view="dashboard"]')).toHaveClass(/active/);
 });
