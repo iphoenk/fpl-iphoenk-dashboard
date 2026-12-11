@@ -61,6 +61,7 @@ only that what was already shipped is now actually discoverable.
 Feature-branch evidence:
 
 - Fixed five-column mobile bottom dock: Home, My Team, Transfers, League and More. The dock uses iOS safe-area insets and has no horizontal navigation scrolling.
+- Mobile density correction replaces character/emoji-like dock marks with consistent outline SVG icons, reduces the dock and AI button footprint, and changes the four-unit countdown into a compact live summary with expandable second-level detail.
 - More is generated from the complete live `menuGroups` registry and opens a vertically scrollable bottom sheet; no direct-hash-only discoverability claim is accepted.
 - `01 / COMMAND CENTER` renders before Squad Portrait for both connected teams and public visitors without an Entry ID.
 - The Official FPL deadline countdown derives its target from `bootstrap-static.events[].deadline_time`, updates text once per second without refetching, clamps at zero, recalculates on visibility return, and exposes all six preparation phases.

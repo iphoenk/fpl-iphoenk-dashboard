@@ -81,6 +81,7 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  border-radius:9px;padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;
 }
 .bx-nav-icon{display:none}
+.bx-nav-svg{display:block;width:20px;height:20px;fill:none!important;stroke:currentColor!important}
 .bx-tabs button.active{border-color:var(--lime);color:var(--lime)}
 .bx-tabs button:hover:not(.active){filter:brightness(1.08)}
 .bx-more{position:relative;flex:none}
@@ -116,7 +117,7 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  }
  .bx-tabs>button,.bx-more>summary{width:100%;min-width:0;min-height:52px;border:0;background:transparent;border-radius:12px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.1;color:var(--muted)}
  .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
- .bx-nav-icon{display:block;font-size:19px;line-height:1}
+ .bx-nav-icon{display:grid;place-items:center;width:22px;height:22px;line-height:1}
  .bx-more{position:static;min-width:0}
  .bx-more-count{display:none}
  .bx-more-backdrop{position:fixed;display:block;inset:0;z-index:101;background:#0009}
@@ -136,3 +137,18 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 button.btn,.btn{border-radius:9px}
 
 @media(prefers-reduced-motion:reduce){.bx-tabs,.bx-header{scroll-behavior:auto}}
+
+@media(max-width:700px){
+ .bx-header{gap:8px;padding-top:calc(7px + env(safe-area-inset-top));padding-bottom:7px;padding-left:12px;padding-right:12px}
+ .bx-logo{width:clamp(118px,36vw,148px)}
+ .bx-header .header-account-actions{min-width:0;gap:5px}
+ .bx-header .team-context{min-height:38px!important;height:38px!important;padding:6px 9px!important;border-radius:10px!important;font-size:11px!important}
+ .bx-header #refreshButton{width:32px!important;height:32px!important;min-height:32px!important;padding:7px!important}
+ .bx-header .team-context{max-width:116px!important}
+ .bx-tabs{min-height:62px;padding:4px 5px;border-radius:17px;box-shadow:0 8px 24px #0004}
+ .bx-tabs>button,.bx-more>summary{min-height:52px;padding:4px 1px;gap:2px;border-radius:12px;font-size:9.5px;font-weight:650}
+ .bx-nav-svg{width:19px;height:19px;stroke-width:1.8}
+ .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 12%,transparent)}
+ .bx-feature-icon{display:grid;place-items:center;padding:5px}
+ .bx-feature-icon .bx-nav-svg{width:18px;height:18px}
+}

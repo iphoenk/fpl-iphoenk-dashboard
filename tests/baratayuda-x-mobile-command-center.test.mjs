@@ -11,10 +11,14 @@ const command=read('baratayuda-x-command-center.css');
 test('mobile navigation is a fixed five-column dock without horizontal scrolling',()=>{
   assert.match(nav,/const bxPrimaryOrder=\['dashboard','tim','transfers','liga'\]/);
   assert.match(nav,/<span>More<\/span>/);
+  assert.match(nav,/class="bx-nav-svg"/);
+  assert.doesNotMatch(nav,/tim:'♟'/);
+  assert.doesNotMatch(nav,/liga:'♛'/);
   assert.match(theme,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
   assert.match(theme,/position:fixed;left:max\(8px,env\(safe-area-inset-left\)\)/);
   assert.match(theme,/bottom:max\(8px,env\(safe-area-inset-bottom\)\)/);
   assert.match(theme,/html,body\{max-width:100%;overflow-x:hidden\}/);
+  assert.match(theme,/fill:none!important;stroke:currentColor!important/);
   assert.doesNotMatch(theme,/\.bx-tabs\{[^}]*overflow-x:auto/s);
 });
 
@@ -35,7 +39,7 @@ test('More is a scrollable registry-driven bottom sheet',()=>{
 test('Command Center is first and public-safe',()=>{
   assert.ok(decision.indexOf('commandCenterCard()')<decision.indexOf("pitchCard()+leagueCard()"));
   assert.match(decision,/01 \/ COMMAND CENTER/);
-  assert.match(decision,/Public Football Intelligence/);
+  assert.match(decision,/FPL Intelligence/);
   assert.match(decision,/Free transfers/);
   assert.match(decision,/Not fabricated/);
   assert.match(decision,/03 \/ FOOTBALL INTELLIGENCE/);
@@ -58,6 +62,9 @@ test('countdown is official, second-based, phase-aware and background-safe',()=>
   assert.match(decision,/FINAL COUNTDOWN/);
   assert.match(decision,/GAMEWEEK LOCKED/);
   assert.match(decision,/document\.addEventListener\('visibilitychange'/);
+  assert.match(decision,/class="bx-countdown"[\s\S]*<summary>/);
+  assert.match(decision,/id="bxCountdownCompact"/);
+  assert.match(command,/\.bx-countdown>summary/);
   assert.match(command,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
   assert.match(command,/body\[data-view=dashboard\] \.decision-first\{display:flex!important/);
   assert.match(command,/body\[data-view=dashboard\] \.decision-primary\{display:grid!important/);
