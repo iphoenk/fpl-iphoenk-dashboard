@@ -24,7 +24,14 @@
  // that actually exist, so a renamed/removed view can't produce a dead button.
  const bxPrimaryOrder=['dashboard','tim','transfers','liga'];
  const bxPrimaryLabels={dashboard:'Home',tim:'My Team',transfers:'Transfers',liga:'League'};
- const bxIcons={dashboard:'⌂',tim:'♟',transfers:'⇄',liga:'♛'};
+ const bxIconPaths={
+  dashboard:'<path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9 21v-6h6v6"/>',
+  tim:'<path d="m8 4 2-1.5h4L16 4l4 2.5-2.4 4-2.1-1V21h-7V9.5l-2.1 1L4 6.5 8 4Z"/><path d="M10 2.5c.4 1.7 3.6 1.7 4 0"/>',
+  transfers:'<path d="M4 7h13"/><path d="m14 4 3 3-3 3"/><path d="M20 17H7"/><path d="m10 14-3 3 3 3"/>',
+  liga:'<path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a4 4 0 0 0 4 4"/><path d="M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 12v5"/><path d="M8 21h8M9 17h6"/>',
+  more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'
+ };
+ const bxIcon=id=>'<svg class="bx-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(bxIconPaths[id]||bxIconPaths.more)+'</svg>';
 
  function bxAllEntries(){
   const seen=new Set(),out=[];
@@ -72,8 +79,8 @@
   const byId=Object.fromEntries(entries);
   const primary=bxPrimaryOrder.filter(id=>byId[id]!==undefined);
   const rest=entries.filter(([id])=>!primary.includes(id));
-  bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'" aria-label="'+esc(bxPrimaryLabels[id]||byId[id])+'"><span class="bx-nav-icon" aria-hidden="true">'+bxIcons[id]+'</span><span>'+esc(bxPrimaryLabels[id]||byId[id])+'</span></button>').join('')
-   +(rest.length?'<details class="bx-more"><summary aria-label="More features"><span class="bx-nav-icon" aria-hidden="true">•••</span><span>More</span><span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-backdrop" aria-hidden="true"></div><div class="bx-more-sheet" role="dialog" aria-label="All dashboard features"><div class="bx-more-head"><div><small>BARATAYUDA X</small><strong>All features</strong></div><button type="button" class="bx-more-close" aria-label="Close feature menu">×</button></div><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+esc(String(label).trim().slice(0,1).toUpperCase())+'</span><span>'+esc(label)+'</span></button>').join('')+'</div></div></details>':'');
+  bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'" aria-label="'+esc(bxPrimaryLabels[id]||byId[id])+'"><span class="bx-nav-icon">'+bxIcon(id)+'</span><span>'+esc(bxPrimaryLabels[id]||byId[id])+'</span></button>').join('')
+   +(rest.length?'<details class="bx-more"><summary aria-label="More features"><span class="bx-nav-icon">'+bxIcon('more')+'</span><span>More</span><span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-backdrop" aria-hidden="true"></div><div class="bx-more-sheet" role="dialog" aria-label="All dashboard features"><div class="bx-more-head"><div><small>BARATAYUDA X</small><strong>All features</strong></div><button type="button" class="bx-more-close" aria-label="Close feature menu">×</button></div><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+bxIcon('more')+'</span><span>'+esc(label)+'</span></button>').join('')+'</div></div></details>':'');
  }
 
  // Cheap, idempotent: only toggles .active — never touches the DOM structure,
