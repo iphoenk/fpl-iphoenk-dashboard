@@ -8,15 +8,19 @@ const theme=read('baratayuda-x-theme.css');
 const decision=read('decision-first.js');
 const command=read('baratayuda-x-command-center.css');
 
-test('mobile navigation is a fixed five-column dock without horizontal scrolling',()=>{
+test('mobile navigation combines a signature compact dock with an in-flow tool switcher',()=>{
   assert.match(nav,/const bxPrimaryOrder=\['dashboard','tim','transfers','liga'\]/);
   assert.match(nav,/<span>More<\/span>/);
   assert.match(nav,/class="bx-nav-svg"/);
   assert.doesNotMatch(nav,/tim:'♟'/);
   assert.doesNotMatch(nav,/liga:'♛'/);
   assert.match(theme,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
-  assert.match(theme,/position:fixed;left:max\(8px,env\(safe-area-inset-left\)\)/);
-  assert.match(theme,/bottom:max\(8px,env\(safe-area-inset-bottom\)\)/);
+  assert.match(nav,/className='bx-mobile-taskbar'/);
+  assert.match(nav,/data-task-view="market"/);
+  assert.match(nav,/data-open-tools="true"/);
+  assert.match(theme,/\.bx-tabs\{position:fixed;left:max\(8px,env\(safe-area-inset-left\)\)/);
+  assert.match(theme,/min-height:54px!important/);
+  assert.match(theme,/\.bx-mobile-taskbar\{display:grid/);
   assert.match(theme,/html,body\{max-width:100%;overflow-x:hidden\}/);
   assert.match(theme,/fill:none!important;stroke:currentColor!important/);
   assert.doesNotMatch(theme,/\.bx-tabs\{[^}]*overflow-x:auto/s);

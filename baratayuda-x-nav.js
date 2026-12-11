@@ -82,6 +82,8 @@
  }
 
  const bxTabs=document.createElement('nav');bxTabs.className='bx-tabs';bxTabs.setAttribute('aria-label','Primary navigation');
+ const bxTaskbar=document.createElement('nav');bxTaskbar.className='bx-mobile-taskbar';bxTaskbar.setAttribute('aria-label','Quick dashboard tools');
+ bxTaskbar.innerHTML='<button type="button" data-task-view="dashboard">'+bxIcon('dashboard')+'<span>Home</span></button><button type="button" data-task-view="labs">'+bxIcon('modelinsights')+'<span>Projections</span></button><button type="button" data-task-view="market">'+bxIcon('market')+'<span>Price Watch</span></button><button type="button" data-task-view="liga">'+bxIcon('liga')+'<span>Standings</span></button><button type="button" data-open-tools="true">'+bxIcon('more')+'<span>Tools</span></button>';
 
  // Build the button markup exactly once. menuGroups is already complete by
  // the time this file runs (see header comment), so there is nothing to
@@ -108,6 +110,7 @@
   more?.classList.toggle('active',overflowActive);
   const summary=more?.querySelector('summary');
   if(summary)summary.setAttribute('aria-current',overflowActive?'page':'false');
+  bxTaskbar.querySelectorAll('[data-task-view]').forEach(b=>b.classList.toggle('active',b.dataset.taskView===activeView));
   bxUpdateBack();
  }
 
@@ -143,6 +146,12 @@
   showView(b.dataset.view);
   bxTabs.querySelector('.bx-more[open]')?.removeAttribute('open');
  });
+ bxTaskbar.addEventListener('click',e=>{
+  const tools=e.target.closest('[data-open-tools]');
+  if(tools){bxTabs.querySelector('.bx-more')?.setAttribute('open','');return;}
+  const button=e.target.closest('[data-task-view]');if(!button)return;
+  showView(button.dataset.taskView);
+ });
  bxTabs.addEventListener('toggle',e=>{
   if(!e.target.matches?.('.bx-more'))return;
   document.body.classList.toggle('bx-sheet-open',e.target.open);
@@ -154,6 +163,7 @@
  bxNavWrap.append(bxHeader,bxTabs);
  document.body.prepend(bxNavWrap);
  document.querySelector('.main')?.prepend(bxBack);
+ document.querySelector('.main')?.prepend(bxTaskbar);
 
  // Reuse the existing account/reload/theme controls (theme.js, desktop-shell.js,
  // dashboard-focus.js) rather than duplicating their logic; move the whole
