@@ -93,7 +93,7 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 .bx-more-count{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 6px}
 .bx-more[open] summary{border-color:var(--lime);color:var(--lime)}
 .bx-more-backdrop{display:none}
-.bx-more-sheet{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:96;width:min(560px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 12px 36px #0004}
+.bx-more-sheet{display:none;position:fixed;left:16px;right:auto;top:138px;z-index:96;width:min(560px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 12px 36px #0004}
 .bx-more-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 12px}
 .bx-more-head small{display:block;color:var(--lime);font-size:9px;letter-spacing:1.5px}.bx-more-head strong{display:block;margin-top:3px}
 .bx-more-close{font-size:24px!important;line-height:1!important;padding:7px 11px!important}
