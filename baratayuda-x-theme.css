@@ -105,21 +105,19 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
 .bx-more[open] .bx-more-sheet{display:block}
 .bx-more-grid button{text-align:left;white-space:normal;display:flex;align-items:center;gap:9px;min-height:48px}
 .bx-feature-icon{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--lime) 15%,transparent);color:var(--lime);font-weight:800}
+.bx-mobile-taskbar,.bx-mobile-only{display:none}
 @media(max-width:700px){
  html,body{max-width:100%;overflow-x:hidden}
- body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ body{padding-bottom:env(safe-area-inset-bottom)}
  body.bx-sheet-open{overflow:hidden}
  .bx-nav-wrap{position:relative;z-index:95}
- .bx-tabs{
-  position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));
-  z-index:100;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px;
-  border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 12px 36px #0007;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
- }
- .bx-tabs>button,.bx-more>summary{width:100%;min-width:0;min-height:52px;border:0;background:transparent;border-radius:12px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;line-height:1.1;color:var(--muted)}
+ .bx-tabs{position:static;display:block;height:0;min-height:0!important;padding:0!important;border:0;overflow:visible}
+ .bx-tabs>button,.bx-more>summary{display:none!important}
  .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
  .bx-more.active>summary{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
  .bx-nav-icon{display:grid;place-items:center;width:22px;height:22px;line-height:1}
  .bx-more{position:static;min-width:0}
+ .bx-mobile-only{display:grid!important}
  .bx-more-count{display:none}
  .bx-more-backdrop{position:fixed;display:block;inset:0;z-index:101;background:#0009}
  .bx-more-sheet{position:fixed;display:none;left:8px;right:8px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));z-index:102;width:auto;max-height:min(64dvh,540px);padding:12px;border-radius:20px;border:1px solid var(--line);box-shadow:0 -10px 38px #0006;overflow:hidden}
@@ -132,7 +130,11 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  .bx-more-grid button>i{font-style:normal;font-size:18px;color:var(--muted)}
  .bx-feature-icon{flex-basis:auto;width:32px;height:32px;border-radius:10px}
  body.bx-sheet-open .ai-analyst-fab{display:none!important}
- .main{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;min-width:0}
+ .main{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;min-width:0}
+ .bx-mobile-taskbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin:0 0 10px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+ .bx-mobile-taskbar button{display:flex;min-width:0;min-height:48px;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 1px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:650 8.5px/1.1 inherit;cursor:pointer}
+ .bx-mobile-taskbar button.active{background:color-mix(in srgb,var(--lime) 13%,transparent);color:var(--lime)}
+ .bx-mobile-taskbar .bx-nav-svg{width:18px;height:18px}
  .bx-view-back{display:flex;align-items:center;gap:6px;width:max-content;min-height:44px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);font:inherit;font-size:11px;cursor:pointer}
  .bx-view-back[hidden]{display:none}
  .bx-view-back svg{width:18px;height:18px;color:var(--lime)}
@@ -157,7 +159,7 @@ button.btn,.btn{border-radius:9px}
  .bx-header .team-context{min-height:38px!important;height:38px!important;padding:6px 9px!important;border-radius:10px!important;font-size:11px!important}
  .bx-header #refreshButton{width:32px!important;height:32px!important;min-height:32px!important;padding:7px!important}
  .bx-header .team-context{max-width:116px!important}
- .bx-tabs{min-height:62px;padding:4px 5px;border-radius:17px;box-shadow:0 8px 24px #0004}
+ .bx-tabs{min-height:0;padding:0;border-radius:0;box-shadow:none}
  .bx-tabs>button,.bx-more>summary{min-height:52px;padding:4px 1px;gap:2px;border-radius:12px;font-size:9.5px;font-weight:650}
  .bx-nav-svg{width:19px;height:19px;stroke-width:1.8}
  .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 12%,transparent)}
