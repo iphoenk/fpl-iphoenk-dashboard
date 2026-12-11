@@ -46,7 +46,7 @@ test('clicking the nav (through the More overflow) reaches Rival Radar',async({p
 
 test('the nav survives on a small mobile viewport with safe-area padding and no leftover bottom-fixed bar',async({page})=>{
   await openOverview(page,{width:390,height:844});
-  await expect(page.locator('.bx-tabs')).toBeVisible();
+  await expect(page.locator('.bx-mobile-taskbar')).toBeVisible();
   await expect(page.locator('.mobile-bottom-nav')).toBeHidden();
   const bottomPad=await page.evaluate(()=>getComputedStyle(document.querySelector('.main')).paddingBottom);
   expect(parseFloat(bottomPad)).toBeGreaterThan(0);
@@ -62,12 +62,12 @@ test('theme toggle still switches and persists after moving into the new header'
   expect(saved).toBe(after);
 });
 
-test('mobile feature views keep the dock and provide an in-app back path',async({page})=>{
+test('mobile quick tools replace content below and provide an in-app back path',async({page})=>{
   await openOverview(page,{width:390,height:844});
-  await page.click('.bx-more summary');
-  await page.click('.bx-more-grid button[data-view="market"]');
+  await page.click('.bx-mobile-taskbar button[data-task-view="market"]');
   await expect(page.locator('#view-market')).toBeVisible();
-  await expect(page.locator('.bx-tabs')).toBeVisible();
+  await expect(page.locator('.bx-mobile-taskbar')).toBeVisible();
+  await expect(page.locator('.bx-mobile-taskbar button[data-task-view="market"]')).toHaveClass(/active/);
   await expect(page.locator('.bx-more')).toHaveClass(/active/);
   await expect(page.locator('.bx-view-back')).toBeVisible();
   await page.click('.bx-view-back');
