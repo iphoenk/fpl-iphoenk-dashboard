@@ -124,7 +124,6 @@ function publicFormationEvidence(s,planningGw,name){
   }
   function intelligenceSection(){
     const primary=[
-      ['ai','Diskusi AI','Live','Discuss the active GW with grounded tools'],
       ['labs','Player Explorer','Available','Project and filter the player pool'],
       ['market','Price Watch','Available','Track price risk and market movement'],
       ['liga','Mini-League','Available','Open standings and rival context']
