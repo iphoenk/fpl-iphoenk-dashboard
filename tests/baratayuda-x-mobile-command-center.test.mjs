@@ -32,8 +32,13 @@ test('header keeps one transparent readable logo in dark mode without the BARATA
 test('More is a scrollable registry-driven bottom sheet',()=>{
   assert.match(nav,/for\(const \[,items\] of menuGroups\)/);
   assert.match(nav,/class="bx-more-sheet" role="dialog"/);
-  assert.match(theme,/max-height:min\(78dvh,680px\)/);
+  assert.match(theme,/max-height:min\(64dvh,540px\)/);
   assert.match(theme,/\.bx-more-grid\{[^}]*overflow-y:auto/s);
+  assert.match(theme,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(theme,/body\.bx-sheet-open \.ai-analyst-fab\{display:none!important\}/);
+  assert.match(nav,/bxIcon\(id\)/);
+  assert.match(nav,/market:'<path/);
+  assert.match(nav,/universe:'<circle/);
 });
 
 test('mobile feature navigation stays in the app shell with a compact back control',()=>{

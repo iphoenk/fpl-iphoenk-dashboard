@@ -29,6 +29,21 @@
   tim:'<path d="m8 4 2-1.5h4L16 4l4 2.5-2.4 4-2.1-1V21h-7V9.5l-2.1 1L4 6.5 8 4Z"/><path d="M10 2.5c.4 1.7 3.6 1.7 4 0"/>',
   transfers:'<path d="M4 7h13"/><path d="m14 4 3 3-3 3"/><path d="M20 17H7"/><path d="m10 14-3 3 3 3"/>',
   liga:'<path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v1a4 4 0 0 0 4 4"/><path d="M16 6h4v1a4 4 0 0 1-4 4"/><path d="M12 12v5"/><path d="M8 21h8M9 17h6"/>',
+  optimal:'<path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/><path d="M2 19h22"/>',
+  accuracy:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m15 9 5-5"/>',
+  planning:'<path d="M6 3v3M18 3v3M4 8h16M5 5h14v16H5z"/><path d="m9 14 2 2 4-5"/>',
+  fixtures:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/>',
+  chips:'<path d="M8 3h8v4h4v10h-4v4H8v-4H4V7h4z"/><path d="M9 12h6"/>',
+  playercompare:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3 20c0-4 2-6 5-6s5 2 5 6M13 20c.2-3.7 1.7-5.7 4-6 2.5.3 4 2.3 4 6"/>',
+  news:'<path d="M4 5h16v14H4z"/><path d="M7 9h5M7 13h10M7 16h7"/>',
+  watchlist:'<path d="M12 4a8 8 0 1 0 8 8"/><path d="M12 8v4l3 2M16 5h5M18.5 2.5v5"/>',
+  labs:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M8 15h8"/>',
+  market:'<path d="m3 17 5-5 4 3 7-8"/><path d="M15 7h4v4"/><path d="M3 21h18"/>',
+  banding:'<circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-4 2-6 5-6 2 0 3.5.9 4.3 2.5M22 20c0-4-2-6-5-6-2 0-3.5.9-4.3 2.5"/>',
+  universe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+  rivals:'<path d="M7 20v-4a5 5 0 0 1 10 0v4"/><circle cx="12" cy="7" r="4"/><path d="m18 4 1 2 2 .5-1.5 1.5.5 2-2-1-2 1 .5-2L15 6.5l2-.5z"/>',
+  modelinsights:'<path d="M4 19V9M10 19V5M16 19v-8M22 19V3"/><path d="m3 8 6-4 7 5 6-7"/>',
+  about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
   more:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'
  };
  const bxIcon=id=>'<svg class="bx-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(bxIconPaths[id]||bxIconPaths.more)+'</svg>';
@@ -80,7 +95,7 @@
   const primary=bxPrimaryOrder.filter(id=>byId[id]!==undefined);
   const rest=entries.filter(([id])=>!primary.includes(id));
   bxTabs.innerHTML=primary.map(id=>'<button type="button" data-view="'+id+'" aria-label="'+esc(bxPrimaryLabels[id]||byId[id])+'"><span class="bx-nav-icon">'+bxIcon(id)+'</span><span>'+esc(bxPrimaryLabels[id]||byId[id])+'</span></button>').join('')
-   +(rest.length?'<details class="bx-more"><summary aria-label="More features"><span class="bx-nav-icon">'+bxIcon('more')+'</span><span>More</span><span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-backdrop" aria-hidden="true"></div><div class="bx-more-sheet" role="dialog" aria-label="All dashboard features"><div class="bx-more-head"><div><small>BARATAYUDA X</small><strong>All features</strong></div><button type="button" class="bx-more-close" aria-label="Close feature menu">×</button></div><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+bxIcon('more')+'</span><span>'+esc(label)+'</span></button>').join('')+'</div></div></details>':'');
+   +(rest.length?'<details class="bx-more"><summary aria-label="More features"><span class="bx-nav-icon">'+bxIcon('more')+'</span><span>More</span><span class="bx-more-count">'+rest.length+'</span></summary><div class="bx-more-backdrop" aria-hidden="true"></div><div class="bx-more-sheet" role="dialog" aria-label="All dashboard features"><div class="bx-more-head"><div><small>TOOLS</small><strong>More features</strong></div><button type="button" class="bx-more-close" aria-label="Close feature menu">×</button></div><div class="bx-more-grid">'+rest.map(([id,label])=>'<button type="button" data-view="'+id+'" aria-label="'+esc(label)+'"><span class="bx-feature-icon" aria-hidden="true">'+bxIcon(id)+'</span><span>'+esc(label)+'</span><i aria-hidden="true">›</i></button>').join('')+'</div></div></details>':'');
  }
 
  // Cheap, idempotent: only toggles .active — never touches the DOM structure,
