@@ -70,7 +70,7 @@
   const advice=s.chips,chosen=advice.options.find(o=>o.name===advice.recommended);
   const left=Object.entries(p.chips).filter(([,c])=>c.status==='AVAILABLE').map(([id])=>CHIPS[id]);
   const unknown=Object.values(p.chips).some(c=>c.status==='UNKNOWN');
-  const summary=chosen?'Play <b>'+CHIPS[chosen.name]+'</b>, worth about '+fmt(chosen.now_xp,1)+' extra points.':'Save your chips this gameweek.';
+  const summary=chosen?'Play <b>'+CHIPS[chosen.name]+'</b>, worth about '+fmt(chosen.now_xp,1)+' extra points.':advice.expiring.length?'Decide on <b>'+advice.expiring.map(id=>CHIPS[id]).join(', ')+'</b> now. It cannot be saved for later.':p.chips&&!left.length&&!unknown?'No chip to play.':'Save your chips this gameweek.';
   const rows=advice.options.filter(o=>p.chips[o.name].status!=='USED').map(o=>'<li><span>'+CHIPS[o.name]+'</span><div>'+o.weeks.map(w=>'<b'+(w.gw===o.best_gw&&o.weeks.length>1?' class="best"':'')+'><small>GW '+w.gw+'</small>'+signed(w.xp)+'</b>').join('')+'</div></li>').join('');
   const expiring=advice.expiring.length?'<p class="gwp-alert">Last chance: '+advice.expiring.map(id=>CHIPS[id]).join(', ')+' '+(advice.expiring.length===1?'expires':'expire')+' after GW '+p.planning_gw+'. You can play one chip per gameweek.</p>':'';
   return step('chip','Chip',summary,expiring+(rows?'<ul class="gwp-chips">'+rows+'</ul>':'')+'<p class="gwp-note">'+(unknown?'Chip status could not be confirmed. ':left.length?'Still available: '+left.join(', ')+'. ':'No chips left in this half of the season. ')+'Wildcard and Free Hit depend on a full rebuild, so they are not scored here. <button type="button" class="gwp-link" data-goto="chips">Open chip planner</button></p>',checked);

@@ -35,6 +35,16 @@ test('a stale model is announced and the plan covers one gameweek only',async({p
  await openPlan(page,response);
  await expect(page.locator('#view-gwplan')).toContainText('out of date');
 });
+test('a chip on its last gameweek is never described as one to save',async({page})=>{
+ const response=await planResponse(),plan=response.gameweek_plan;
+ const used={status:'USED',used_gw:2,expires_after_gw:9,last_chance:false};
+ plan.chips={wildcard:used,bboost:used,'3xc':used,freehit:{status:'AVAILABLE',used_gw:null,expires_after_gw:9,last_chance:true}};
+ for(const s of Object.values(plan.scenarios))Object.assign(s.chips,{recommended:null,expiring:['freehit']});
+ await openPlan(page,response);
+ const chip=page.locator('[data-gwp-step="chip"]');
+ await expect(chip).toContainText('Decide on Free Hit now');
+ await expect(chip).not.toContainText('Save your chips');
+});
 test('an API without a plan shows an explanation, not an invented score',async({page})=>{
  const response=await planResponse();delete response.gameweek_plan;
  await openPlan(page,response);
