@@ -3,6 +3,7 @@
 import {publicDecision} from './multiuser-decision.mjs';
 import {multiGwDecision} from './multiuser-horizon.mjs';
 import {freeTransferEvidence} from './free-transfers.mjs';
+import {gameweekPlan} from './gameweek-plan.mjs';
 import {fetchCanonicalDecision,toDashboardDecision} from './v12-canonical-adapter.mjs';
 const ROOT='https://fantasy.premierleague.com/api/';
 const V6='https://raw.githubusercontent.com/iphoenk/FPL-iphoenk-engine/runtime-data-v6/data/v6/';
@@ -147,7 +148,11 @@ function canonicalTeamState({entry,picks,history,bootstrap,planningGw,publishedG
   const enhanced=multiGwDecision({entry,picks,bootstrap:data,planningGw:upcoming.id,snapshot,horizon,now:clock()});
   const decision=enhanced||publicDecision({entry,picks,bootstrap:data,planningGw:upcoming.id});
   const sourceMode=enhanced?'SHARED_MULTIGW_SNAPSHOT':'OFFICIAL_ONE_GW_FALLBACK';
-  return {...decision,generated_at:new Date(clock()).toISOString(),
+  // Additive view of the same scenarios. A plan failure must never take the advisory down.
+  let plan;
+  try{plan=gameweekPlan({decision,bootstrap:data,picks,history,snapshot,freeTransfers:teamState.free_transfers,now:clock()});}
+  catch{plan={contract:'PUBLIC_GAMEWEEK_PLAN_V1',status:'unavailable',reason:'PLAN_FAILED'};}
+  return {...decision,gameweek_plan:plan,generated_at:new Date(clock()).toISOString(),
    team_state:teamState,
    source:{provider:'Official FPL',entry_id:id,published_gw:pub.id,planning_gw:upcoming.id,v6,model_mode:sourceMode},
    concurrency:{mode:'SHARED_INSTANCE_BOUNDED',monte_carlo:'DISABLED'}};
