@@ -38,7 +38,9 @@
    target.innerHTML=panel('Rival Radar',emptyState('Connect your Entry ID to see your position relative to the rest of the league.'));
    return;
   }
-  const board=rivalGapBoard(ext.leagueRecords,Number(state.entry.id));
+  // Count the whole league when every member loaded; otherwise say that this is only part of it.
+  const whole=!!ext.leagueCoverage?.complete&&ext.leagueOwnRecords?.length>0;
+  const board=rivalGapBoard(whole?ext.leagueOwnRecords:ext.leagueRecords,Number(state.entry.id));
   if(!board.ok){
    target.innerHTML=panel('Rival Radar',emptyState('Rival Radar is unavailable for this league right now ('+board.reason+').'));
    return;
@@ -47,7 +49,7 @@
     +'<div class="stat"><div class="eyebrow">Ahead of you</div><div class="stat-num">'+board.summary.ahead+'</div></div>'
     +'<div class="stat"><div class="eyebrow">Behind you</div><div class="stat-num">'+board.summary.behind+'</div></div>'
     +'<div class="stat"><div class="eyebrow">Tied with you</div><div class="stat-num">'+board.summary.tied+'</div></div></div>',
-    'Ranked by each entry’s official total points for this league page. No projection: today’s published totals only.')
+    'Official total points, '+(whole?'all '+board.summary.sampleSize+' teams in the league.':'only the '+board.summary.sampleSize+' teams loaded on this league page. Counts are not the whole league.')+' No projection.')
    +panel('Rivals, ranked',rivalGapTable(board))
    +'<div class="adv-note">Classification of already-published league totals only — no independent score is computed here; V12 remains the sole decision authority.</div>';
  }
