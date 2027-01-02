@@ -15,7 +15,7 @@
 #phaseThreeAwards .league-award h3{font-size:13px;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #phaseThreeAwards .league-award>p{display:none}
 #phaseThreeAwards .league-award>div{padding-top:6px;margin-top:6px;gap:6px}
-#phaseThreeAwards .league-award>div:nth-of-type(n+2){display:none}
+#phaseThreeAwards .league-award>div:nth-of-type(n+2){padding-top:0;margin-top:2px;border-top:0}
 #phaseThreeAwards .league-award button{font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #phaseThreeAwards .league-award strong{font-size:14px}
 #phaseThreeAwards .strategy-note{font-size:11px;margin:0 0 8px}
