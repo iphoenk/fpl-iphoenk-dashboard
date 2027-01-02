@@ -3,6 +3,7 @@ import {publicDecisionResponse} from '../multiuser-decision-server.mjs';
 import {archiveResponse} from '../phase-one-server.mjs';
 import {providerResponse} from '../independent-providers.mjs';
 import {ownModelResponse} from '../own-model-server.mjs';
+import {checkRateLimit,rateLimitResponse,rateLimitRule} from '../rate-limit.mjs';
 import {aiAnalystResponse} from '../ai-analyst-server.mjs';
 function finish(response){
  const headers=new Headers(response.headers);
@@ -20,6 +21,12 @@ export default {
 };
 async function route(request){
   const url=new URL(request.url);
+  // GET and HEAD: server.mjs serves HEAD for the fan-out endpoints at full upstream cost.
+  const rule=['GET','HEAD'].includes(request.method)?rateLimitRule(url.pathname):null;
+  if(rule){
+   const {limited,retryAfter}=checkRateLimit(rule.name,request,{limit:rule.limit});
+   if(limited)return rateLimitResponse(retryAfter);
+  }
   const ai=await aiAnalystResponse(request);if(ai)return ai;
   const decision=await publicDecisionResponse(request);if(decision)return decision;
   const own=await ownModelResponse(request);if(own)return own;
