@@ -19,6 +19,7 @@ function score(p,horizon=1){
  const data=ext.predictions[ext.selectedModel];return data?projection(p,data,state.manifest,state.next,state.teams[p.team]):xp(p);
 }
 function playerPhoto(p){return '<img class="portrait" loading="lazy" alt="'+esc(p.web_name)+'" data-player-photo="'+p.id+'" data-photo-stage="0" src="'+esc(officialPhotoSources(p)[0])+'">';}
+document.addEventListener('load',event=>{if(event.target?.matches?.('img[data-player-photo]'))event.target.classList.add('loaded');},true);
 document.addEventListener('error',event=>{const img=event.target;if(!(img instanceof HTMLImageElement)||!img.hasAttribute('data-player-photo'))return;const sources=officialPhotoSources(state.players[Number(img.dataset.playerPhoto)]),next=Number(img.dataset.photoStage||0)+1;if(next>=sources.length)return;img.dataset.photoStage=next;img.src=sources[next];},true);
 function playerLabel(p){const t=state.teams[p.team];return '<div class="player-label"><span class="club-badge '+(['FUL','TOT','NEW'].includes(t?.short_name)?'light':'')+'" style="background:'+esc(palettes[t?.short_name]||'#60795b')+'">'+esc(t?.short_name||'—')+'</span><div><button class="btn small ghost" data-player="'+p.id+'">'+esc(p.web_name)+'</button><small>'+positions[p.element_type]+' · '+esc(t?.short_name)+'</small></div></div>';}
 function watchButton(p){return '<button class="watch-star'+(ext.watch.includes(p.id)?' saved':'')+'" data-watch="'+p.id+'" aria-label="'+(ext.watch.includes(p.id)?'Remove from':'Add to')+' watchlist">'+(ext.watch.includes(p.id)?'★':'☆')+'</button>';}

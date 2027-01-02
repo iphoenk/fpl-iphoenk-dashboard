@@ -17,9 +17,12 @@ import {gateway} from '@ai-sdk/gateway';
 import {createToolContext,TOOL_IMPLEMENTATIONS} from './ai-analyst-tools.mjs';
 
 const DEFAULT_MODEL=process.env.AI_ANALYST_MODEL||'openai/gpt-4o-mini';
-const MAX_MESSAGES=40;
+const MAX_MESSAGES=20;
 const MAX_MESSAGE_CHARS=4000;
 const MAX_STEPS=6;
+const MAX_BODY_CHARS=128*1024;
+const MAX_OUTPUT_TOKENS=1200;
+const TIMEOUT_MS=90000;
 
 /* Per-instance (not distributed — same honestly documented limitation as the
    rest of this codebase's bounded services) token-bucket rate limiter, keyed
@@ -92,28 +95,45 @@ Ground rules:
 function clampMessages(messages){
  if(!Array.isArray(messages))return [];
  return messages.slice(-MAX_MESSAGES).map(m=>({
-  role:['user','assistant','system'].includes(m?.role)?m.role:'user',
+  // Only the server may set system instructions.
+  role:m?.role==='assistant'?'assistant':'user',
   content:typeof m?.content==='string'?m.content.slice(0,MAX_MESSAGE_CHARS):
    Array.isArray(m?.parts)?m.parts.filter(p=>p?.type==='text').map(p=>String(p.text||'')).join('\n').slice(0,MAX_MESSAGE_CHARS):''
  })).filter(m=>m.content.length>0);
 }
 
+/* The chat costs money per call, so only this site's own page may use it. */
+function sameOrigin(request,url){
+ let host;try{host=new URL(request.headers.get('origin')).host;}catch{return false;}
+ return [url.host,request.headers.get('host'),request.headers.get('x-forwarded-host')].includes(host);
+}
+async function readBody(request){
+ if(Number(request.headers.get('content-length'))>MAX_BODY_CHARS)return null;
+ const reader=request.body?.getReader();if(!reader)return '';
+ const decoder=new TextDecoder();let text='',size=0;
+ for(;;){const {done,value}=await reader.read();if(done)return text+decoder.decode();size+=value.byteLength;if(size>MAX_BODY_CHARS){await reader.cancel();return null;}text+=decoder.decode(value,{stream:true});}
+}
 const sharedLimiter=createRateLimiter();
+/* Ceiling for one server instance, whatever the number of addresses calling it. */
+const sharedTotal=createRateLimiter({capacity:60,refillPerMinute:30});
 const sharedCtx=createToolContext();
 
-export async function aiAnalystResponse(request,{limiter=sharedLimiter,ctx=sharedCtx,model=DEFAULT_MODEL}={}){
+/* Provider messages can name accounts, limits or keys: log them, show a plain sentence. */
+function failed(error){console.error('ai_analyst',error?.name||'Error',error?.message||'');return 'The AI Analyst could not answer. Please try again.';}
+export async function aiAnalystResponse(request,{limiter=sharedLimiter,total=sharedTotal,ctx=sharedCtx,model=DEFAULT_MODEL}={}){
  const url=new URL(request.url);
  if(!/^\/api\/ai-analyst\/chat\/?$/.test(url.pathname))return null;
  const noStore={'Cache-Control':'no-store','Vercel-CDN-Cache-Control':'no-store'};
  if(request.method!=='POST')return Response.json({error:'Read-only endpoint; use POST'},{status:405,headers:noStore});
+ if(!sameOrigin(request,url))return Response.json({error:'This endpoint only serves the dashboard.',status:'FORBIDDEN'},{status:403,headers:noStore});
  if(!process.env.AI_GATEWAY_API_KEY){
   return Response.json({error:'AI Analyst is not configured yet on this deployment (no AI_GATEWAY_API_KEY).',
    status:'NOT_CONFIGURED'},{status:503,headers:noStore});
  }
  const ip=request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||request.headers.get('x-real-ip')||'unknown';
- if(!limiter.take(ip))return Response.json({error:'Rate limit exceeded, please slow down.',status:'RATE_LIMITED'},{status:429,headers:{...noStore,'Retry-After':'20'}});
+ if(!limiter.take(ip)||!total.take('all'))return Response.json({error:'Rate limit exceeded, please slow down.',status:'RATE_LIMITED'},{status:429,headers:{...noStore,'Retry-After':'20'}});
  let body;
- try{body=await request.json();}catch{return Response.json({error:'Invalid JSON body'},{status:400,headers:noStore});}
+ try{const text=await readBody(request);if(text===null)return Response.json({error:'Message too long',status:'TOO_LARGE'},{status:413,headers:noStore});body=JSON.parse(text);}catch{return Response.json({error:'Invalid JSON body'},{status:400,headers:noStore});}
  const messages=clampMessages(body?.messages);
  if(!messages.length)return Response.json({error:'No message content supplied'},{status:400,headers:noStore});
  try{
@@ -122,7 +142,9 @@ export async function aiAnalystResponse(request,{limiter=sharedLimiter,ctx=share
    system:SYSTEM_PROMPT,
    messages,
    tools:buildTools(ctx),
-   stopWhen:stepCountIs(MAX_STEPS)
+   stopWhen:stepCountIs(MAX_STEPS),
+   maxOutputTokens:MAX_OUTPUT_TOKENS,
+   abortSignal:AbortSignal.any([request.signal,AbortSignal.timeout(TIMEOUT_MS)])
   });
   // Encode as newline-delimited JSON, not the SDK's full UI Message Stream
   // protocol: the unbundled browser side has no npm client package available
@@ -136,18 +158,18 @@ export async function aiAnalystResponse(request,{limiter=sharedLimiter,ctx=share
       if(part.type==='text-delta')controller.enqueue(encoder.encode(JSON.stringify({type:'text',text:part.text})+'\n'));
       else if(part.type==='tool-call')controller.enqueue(encoder.encode(JSON.stringify({type:'tool-call',tool:part.toolName,input:part.input})+'\n'));
       else if(part.type==='tool-result')controller.enqueue(encoder.encode(JSON.stringify({type:'tool-result',tool:part.toolName,output:part.output})+'\n'));
-      else if(part.type==='tool-error')controller.enqueue(encoder.encode(JSON.stringify({type:'tool-error',tool:part.toolName,error:String(part.error?.message||part.error)})+'\n'));
-      else if(part.type==='error')controller.enqueue(encoder.encode(JSON.stringify({type:'error',error:String(part.error?.message||part.error)})+'\n'));
+      else if(part.type==='tool-error')controller.enqueue(encoder.encode(JSON.stringify({type:'tool-error',tool:part.toolName,error:'This lookup failed.'})+'\n'));
+      else if(part.type==='error')controller.enqueue(encoder.encode(JSON.stringify({type:'error',error:failed(part.error)})+'\n'));
       else if(part.type==='finish')controller.enqueue(encoder.encode(JSON.stringify({type:'done',finishReason:part.finishReason})+'\n'));
      }
     }catch(error){
-     controller.enqueue(encoder.encode(JSON.stringify({type:'error',error:String(error?.message||error)})+'\n'));
+     controller.enqueue(encoder.encode(JSON.stringify({type:'error',error:failed(error)})+'\n'));
     }finally{controller.close();}
    }
   });
   return new Response(stream,{headers:{...noStore,'Content-Type':'application/x-ndjson'}});
  }catch(error){
-  return Response.json({error:'AI Analyst upstream failure',detail:String(error?.message||error),status:'UNAVAILABLE'},
+  return Response.json({error:failed(error),status:'UNAVAILABLE'},
    {status:503,headers:noStore});
  }
 }
