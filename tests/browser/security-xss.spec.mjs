@@ -54,6 +54,7 @@ test('a loaded player photo replaces the shirt without an inline handler',async(
 test('Model Insights never prints "undefined" when a model has no published details',async({page})=>{
  await openOverview(page,{width:1280});
  await page.route('**/api/model/bundle*',async route=>{await route.fulfill({json:{manifest:{default_model:'x',models:[{id:'x',name:'Test model'}]},players:{}}});});
+ await page.route('**/api/model/insights*',route=>route.fulfill({json:{ablation:{holdout_season:'2024-25',config_A:{name:'Baseline',n_features:116,mae:1,rmse:2,spearman_rho:0.6}},shap_features:[{feature:'minutes_lag1',importance_pct:'13.7'}]}}));
  await page.goto('/?bare#modelinsights');
  await expect(page.locator('#view-modelinsights')).toContainText('Test model',{timeout:20000});
  await expect(page.locator('#view-modelinsights')).not.toContainText('undefined');
