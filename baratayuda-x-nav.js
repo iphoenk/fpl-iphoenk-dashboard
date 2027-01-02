@@ -32,6 +32,7 @@
   optimal:'<path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/><path d="M2 19h22"/>',
   accuracy:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m15 9 5-5"/>',
   planning:'<path d="M6 3v3M18 3v3M4 8h16M5 5h14v16H5z"/><path d="m9 14 2 2 4-5"/>',
+  gwplan:'<path d="M9 4h6v3H9z"/><path d="M9 5H5v16h14V5h-4"/><path d="m8.5 14 2.5 2.5 4.5-5"/>',
   fixtures:'<path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/>',
   chips:'<path d="M8 3h8v4h4v10h-4v4H8v-4H4V7h4z"/><path d="M9 12h6"/>',
   playercompare:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3 20c0-4 2-6 5-6s5 2 5 6M13 20c.2-3.7 1.7-5.7 4-6 2.5.3 4 2.3 4 6"/>',
