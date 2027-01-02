@@ -1,0 +1,9 @@
+/* Phone filter bars: a two-column grid so no control is squeezed or pushed off the screen. */
+@media(max-width:767px){
+ .page-view .toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;align-items:end;min-width:0}
+ .page-view .toolbar>*{min-width:0!important;max-width:100%!important;width:auto}
+ .page-view .toolbar>:is(.wide,.adv-tabs,div,p,span){grid-column:1/-1;justify-self:stretch}
+ .page-view .toolbar>label>:is(select,input:not([type=checkbox]):not([type=radio])){display:block;width:100%!important;min-width:0!important;max-width:100%;box-sizing:border-box}
+ /* Checkbox text stays on one line beside its box. */
+ .page-view .toolbar>label:has(>input[type=checkbox]){flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;white-space:nowrap}
+}
