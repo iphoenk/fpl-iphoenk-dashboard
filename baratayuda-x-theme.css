@@ -90,12 +90,12 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  border-radius:9px;padding:9px 14px;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;
 }
 .bx-more summary::-webkit-details-marker{display:none}
-.bx-more-count{font-size:10px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 6px}
+.bx-more-count{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 6px}
 .bx-more[open] summary{border-color:var(--lime);color:var(--lime)}
 .bx-more-backdrop{display:none}
 .bx-more-sheet{display:none;position:fixed;left:16px;right:auto;top:138px;z-index:96;width:min(560px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 12px 36px #0004}
 .bx-more-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 12px}
-.bx-more-head small{display:block;color:var(--lime);font-size:9px;letter-spacing:1.5px}.bx-more-head strong{display:block;margin-top:3px}
+.bx-more-head small{display:block;color:var(--lime);font-size:11px;letter-spacing:1.5px}.bx-more-head strong{display:block;margin-top:3px}
 .bx-more-close{font-size:24px!important;line-height:1!important;padding:7px 11px!important}
 .bx-more-grid{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:7px;max-height:min(65vh,480px);overflow-y:auto;overscroll-behavior:contain}
 /* Only render the panel while the <details> is actually open — without this
@@ -111,7 +111,7 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  body.bx-sheet-open{overflow:hidden}
  .bx-nav-wrap{position:relative;z-index:95}
  .bx-tabs{position:fixed;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(7px,env(safe-area-inset-bottom));z-index:100;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:auto;min-height:54px!important;padding:4px!important;border:1px solid var(--line);border-radius:17px;background:color-mix(in srgb,var(--panel) 94%,transparent);box-shadow:0 8px 24px #0004;overflow:visible;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
- .bx-tabs>button,.bx-more>summary{display:flex!important;width:100%;min-width:0;min-height:46px;border:0;background:transparent;border-radius:11px;padding:3px 1px;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:8.5px;line-height:1.05;color:var(--muted)}
+ .bx-tabs>button,.bx-more>summary{display:flex!important;width:100%;min-width:0;min-height:46px;border:0;background:transparent;border-radius:11px;padding:3px 1px;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;line-height:1.05;color:var(--muted)}
  .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
  .bx-more.active>summary{background:color-mix(in srgb,var(--lime) 14%,transparent);color:var(--lime)}
  .bx-nav-icon{display:grid;place-items:center;width:22px;height:22px;line-height:1}
@@ -120,10 +120,10 @@ body.has-team .shell,body.has-team .approved-header,body.has-team>.notice,body.h
  .bx-more-backdrop{position:fixed;display:block;inset:0;z-index:101;background:#0009}
  .bx-more-sheet{position:fixed;display:none;left:8px;right:8px;top:auto;bottom:calc(76px + env(safe-area-inset-bottom));z-index:102;width:auto;max-height:min(64dvh,540px);padding:12px;border-radius:20px;border:1px solid var(--line);box-shadow:0 -10px 38px #0006;overflow:hidden}
  .bx-more[open] .bx-more-sheet{display:block}
- .bx-more-head{padding:2px 2px 10px}.bx-more-head small{font-size:8px}.bx-more-head strong{font-size:15px}
+ .bx-more-head{padding:2px 2px 10px}.bx-more-head small{font-size:11px}.bx-more-head strong{font-size:14px}
  .bx-more-close{width:40px;min-height:40px!important;padding:0!important;border-radius:12px!important}
  .bx-more-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:calc(min(64dvh,540px) - 64px);padding:0 2px 3px;overscroll-behavior:contain}
- .bx-more-grid button{display:grid;grid-template-columns:32px minmax(0,1fr) 12px;align-items:center;gap:8px;text-align:left;white-space:normal;min-width:0;min-height:52px;padding:7px 8px;border-radius:13px;font-size:10px;line-height:1.2}
+ .bx-more-grid button{display:grid;grid-template-columns:32px minmax(0,1fr) 12px;align-items:center;gap:8px;text-align:left;white-space:normal;min-width:0;min-height:52px;padding:7px 8px;border-radius:13px;font-size:11px;line-height:1.2}
  .bx-more-grid button.active{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 10%,var(--panel));color:var(--lime)}
  .bx-more-grid button>i{font-style:normal;font-size:18px;color:var(--muted)}
  .bx-feature-icon{flex-basis:auto;width:32px;height:32px;border-radius:10px}
@@ -148,7 +148,7 @@ button.btn,.btn{border-radius:9px}
  .bx-header #refreshButton{width:32px!important;height:32px!important;min-height:32px!important;padding:7px!important}
  .bx-header .team-context{max-width:116px!important}
  .bx-tabs{min-height:54px;padding:4px;border-radius:17px;box-shadow:0 8px 24px #0004}
- .bx-tabs>button,.bx-more>summary{min-height:52px;padding:4px 1px;gap:2px;border-radius:12px;font-size:9.5px;font-weight:650}
+ .bx-tabs>button,.bx-more>summary{min-height:52px;padding:4px 1px;gap:2px;border-radius:12px;font-size:11px;font-weight:650}
  .bx-nav-svg{width:19px;height:19px;stroke-width:1.8}
  .bx-tabs>button.active{background:color-mix(in srgb,var(--lime) 12%,transparent)}
  .bx-feature-icon{display:grid;place-items:center;padding:5px}

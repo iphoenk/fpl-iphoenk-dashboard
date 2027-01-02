@@ -1,0 +1,67 @@
+/* Display modes. Loaded last.
+   phone    up to 767px wide, or any landscape phone (short and touch)
+   tablet   768-1099px
+   desktop  1100px and up; wide from 1800px
+   Type scale: 11 12 13 14 16 18 20 22 24 28 32. Nothing below 11px except pitch labels (10px). */
+
+/* The older tablet rail must never return next to the top tabs. */
+body.has-team .app-side{display:none!important}
+
+/* Deadline strip: one row at every width, not only on phones. */
+.bx-countdown{display:block;padding:0;overflow:hidden}
+.bx-countdown>summary{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:48px;padding:8px 14px;list-style:none;cursor:pointer}
+.bx-countdown>summary::-webkit-details-marker{display:none}
+.bx-countdown>summary>strong{font-size:16px;white-space:nowrap}
+.bx-countdown>summary>span{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bx-countdown>summary>em{min-width:0;color:var(--lime);font-size:12px;font-style:normal;font-weight:700;line-height:1.2;text-align:right;white-space:normal;overflow:visible}
+.bx-countdown>summary>i{font-style:normal;color:var(--muted);transition:transform .18s ease}
+.bx-countdown[open]>summary>i{transform:rotate(180deg)}
+.bx-countdown-detail{padding:0 14px 12px;border-top:1px solid var(--line)}
+.bx-command-brief>div>small{color:#7fe0bd}
+
+/* Key numbers stay on one line and scale with their own card. */
+.stats>.stat{container-type:inline-size;min-width:0}
+.stat .stat-num{font-size:clamp(18px,17cqi,28px)!important;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Captain badge sits on the shirt instead of floating beside it. */
+#view-tim .pitch .player,#view-optimal .pitch .player{position:relative}
+#view-tim .pitch .player>.cap,#view-optimal .pitch .player>.cap{left:calc(50% + 6px)!important;right:auto!important;top:-4px!important;width:22px;height:22px;line-height:18px;padding:0;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#4b2385;color:#fff;font-size:10px;font-weight:800;text-align:center}
+
+/* Pitch cards outside Overview share the row evenly, so five defenders fit on a 320px phone. */
+.pitch:not(.decision-pitch .pitch) .pitch-row{gap:clamp(3px,1vw,12px);justify-content:center}
+.pitch:not(.decision-pitch .pitch) .pitch-row>.player{flex:0 1 92px;width:auto;min-width:0}
+.pitch:not(.decision-pitch .pitch) .pitch-row .player-name{min-width:0;width:100%;box-sizing:border-box;padding-inline:2px}
+@media(max-width:767px){.pitch:not(.decision-pitch .pitch) .pitch-row .player-name{font-size:10px!important;letter-spacing:-.35px;padding-inline:1px}}
+
+/* League table: column widths follow the numbers, so a long rank never touches the team name. */
+body.has-team[data-view=dashboard] .decision-league .decision-table-wrap table{table-layout:auto!important;min-width:0!important}
+body.has-team[data-view=dashboard] .decision-league .decision-table-wrap :is(th,td):not(:nth-child(2)){width:1%;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.has-team[data-view=dashboard] .decision-league .decision-table-wrap :is(th,td):nth-child(2){width:auto;max-width:0;overflow:hidden}
+body.has-team[data-view=dashboard] .decision-league .decision-table-wrap td:nth-child(2) button{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media(max-width:767px){
+ body.has-team[data-view=dashboard] .decision-league .decision-table-wrap :is(th,td){padding-top:0!important;padding-bottom:0!important}
+ .bx-countdown>summary{gap:8px;min-height:44px;padding:6px 10px}
+ .bx-countdown>summary>strong{font-size:14px}.bx-countdown>summary>span{font-size:13px}.bx-countdown>summary>em{font-size:11px;letter-spacing:0}
+}
+@media(max-width:359px){#view-watchlist .player-label{min-width:0;gap:4px}#view-watchlist .player-label button{max-width:84px;overflow:hidden;text-overflow:ellipsis}#view-watchlist .player-label button,#view-gwplan li button>strong{letter-spacing:-.3px;padding-inline:0}#view-watchlist .table-wrap td{padding-inline:4px}}
+@media(min-width:1100px) and (max-width:1199px){.decision-fixture-team .decision-fixture-team-name .decision-fixture-team-full{font-size:12px!important}}
+
+/* The chat button must not hide numbers: a round icon below desktop, and room to scroll past it. */
+@media(max-width:1099px),(max-height:500px){
+ .ai-analyst-fab{width:48px;height:48px;padding:0;justify-content:center}
+ .ai-analyst-fab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+body.has-team .main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:767px){body.has-team .main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}}
+
+/* Landscape phone: two sticky bars would take a third of the screen. Logo row scrolls away, tabs stay compact. */
+@media(orientation:landscape) and (max-height:500px) and (min-width:701px){
+ .bx-nav-wrap{position:static}
+ .bx-header{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px}
+ .bx-logo{width:118px}
+ .bx-tabs{padding-top:5px;padding-bottom:5px}
+}
+
+/* Wide screens: keep lines and cards at a readable width. */
+@media(min-width:1800px){body.has-team .main{max-width:1720px!important;margin-inline:auto!important}.bx-header,.bx-tabs{padding-inline:max(24px,calc((100vw - 1720px)/2))}}

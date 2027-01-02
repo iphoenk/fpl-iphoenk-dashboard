@@ -51,7 +51,7 @@ body.has-team[data-view=dashboard] .team-hero-top{display:contents}
 body.has-team[data-view=dashboard] .team-hero-top>div:first-child{grid-column:1;grid-row:1;min-width:0;display:block!important}
 body.has-team[data-view=dashboard] .team-hero-top>div:first-child>*{margin:0!important}
 body.has-team[data-view=dashboard] .hero-kicker{display:block;font-size:11px;line-height:14px}
-body.has-team[data-view=dashboard] .team-hero h1{display:inline-block!important;width:auto!important;font-size:26px;line-height:32px;vertical-align:baseline}
+body.has-team[data-view=dashboard] .team-hero h1{display:inline-block!important;width:auto!important;font-size:24px;line-height:32px;vertical-align:baseline}
 body.has-team[data-view=dashboard] .hero-manager{display:inline-block!important;padding-left:12px;font-size:12px;line-height:16px;vertical-align:baseline}
 body.has-team[data-view=dashboard] .hero-edit{display:none}
 body.has-team[data-view=dashboard] .hero-team-value{grid-column:2;grid-row:1;display:flex;gap:18px;align-items:center;padding:0;border:0;background:none}
@@ -67,7 +67,7 @@ body.has-team[data-view=dashboard] .overview-controls{grid-column:1;grid-row:2;m
 body.has-team[data-view=dashboard] .focus-grid>.focus-card:nth-child(1){grid-column:2;grid-row:2}
 body.has-team[data-view=dashboard] .focus-grid>.focus-card:nth-child(2){grid-column:2;grid-row:3}
 body.has-team[data-view=dashboard] .focus-card{margin:0;padding:12px 16px;min-height:0!important;height:auto}
-body.has-team[data-view=dashboard] .focus-card h3{margin:2px 0!important;font-size:17px;line-height:22px}
+body.has-team[data-view=dashboard] .focus-card h3{margin:2px 0!important;font-size:16px;line-height:22px}
 body.has-team[data-view=dashboard] .focus-card p{font-size:12px;line-height:16px;margin:0!important;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 body.has-team[data-view=dashboard] .focus-card .focus-link{padding:4px 0;margin:0;min-height:0}
 body.has-team[data-view=dashboard] .focus-grid>.focus-deadline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px}
@@ -100,7 +100,7 @@ body.has-team[data-view=dashboard] #dashboardOverview .pitch-wrap{flex:none}
 body.has-team[data-view=dashboard] #dashboardOverview>.adv-section>.panel-head{display:flex!important;align-items:baseline;gap:12px;padding:8px 16px!important}
 body.has-team[data-view=dashboard] #dashboardOverview>.adv-section>.panel-head :is(h2,h3,p){margin:0!important}
 body.has-team[data-view=dashboard] #dashboardOverview>.adv-section>.panel-body{padding:0 16px 8px}
-body.has-team[data-view=dashboard] #dashboardOverview .refined-bench-label{height:18px;line-height:18px;margin:2px 0 0;font-size:10px}
+body.has-team[data-view=dashboard] #dashboardOverview .refined-bench-label{height:18px;line-height:18px;margin:2px 0 0;font-size:11px}
 body.has-team[data-view=dashboard] .overview-controls{align-self:start}
 body.has-team[data-view=dashboard] .overview-controls :is(.overview-gw-switch,details,summary){min-height:0}
 body.has-team[data-view=dashboard] .news-rail-heading{padding:10px 16px!important;min-height:0}
@@ -138,7 +138,7 @@ body.has-team[data-view=dashboard] #dashboardOverview .bench-row{padding:2px 0!i
 body.has-team[data-view=dashboard] #dashboardPool{margin:0!important}
 body.has-team[data-view=dashboard] .focus-card:not(.focus-deadline) p{display:none}
 /* Type scale for the Overview: 10 kicker, 11 meta, 12 body, 13 base, 15 title, 20 KPI, 24 hero. Titles and KPI numbers share DM Sans. */
-body.has-team[data-view=dashboard]{--t-kicker:10px;--t-meta:11px;--t-body:12px;--t-base:13px;--t-title:15px;--t-kpi:20px;--t-hero:24px;--f-head:'DM Sans',Inter,system-ui,sans-serif}
+body.has-team[data-view=dashboard]{--t-kicker:11px;--t-meta:11px;--t-body:12px;--t-base:13px;--t-title:14px;--t-kpi:20px;--t-hero:24px;--f-head:'DM Sans',Inter,system-ui,sans-serif}
 body.has-team[data-view=dashboard] :is(#dashboardOverview .panel-heading h2,.news-rail-heading h2,.overview-preview h3,.focus-card h3,.focus-deadline h3){font-family:var(--f-head)!important;font-size:var(--t-title)!important;line-height:20px!important;font-weight:700!important;letter-spacing:0!important}
 body.has-team[data-view=dashboard] :is(.focus-card h3,.focus-deadline h3){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 body.has-team[data-view=dashboard] :is(.hero-kicker,.focus-kicker,.eyebrow,.hero-stat span,.hero-team-value span,.refined-bench-label){font-size:var(--t-kicker)!important;line-height:14px!important;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
@@ -150,7 +150,7 @@ body.has-team[data-view=dashboard] :is(.overview-gw-switch button,.phase-quality
 body.has-team[data-view=dashboard] :is(.btn.small,.focus-link,.news-rail-foot .btn,.player-news-filters button){font-size:var(--t-body)!important}
 body.has-team[data-view=dashboard] #dashboardOverview .player-name{font-size:var(--t-meta)!important;line-height:15px!important;font-weight:600}
 body.has-team[data-view=dashboard] #dashboardOverview .player-score{font-size:var(--t-body)!important;line-height:16px!important;font-weight:700}
-body.has-team[data-view=dashboard] :is(.fixture,.club-badge,.overview-preview .fixture){font-size:10px!important}
+body.has-team[data-view=dashboard] :is(.fixture,.club-badge,.overview-preview .fixture){font-size:11px!important}
 body.has-team[data-view=dashboard] #dashboardPool>summary :is(span,strong){font-size:var(--t-base)!important}
 }
 @media(prefers-reduced-motion:reduce){body.has-team .app-side,body.has-team .approved-header,body.has-team .shell,body.has-team>.notice,body.has-team .footer{transition:none!important}}
@@ -179,7 +179,7 @@ body.has-team[data-view=dashboard] .focus-grid>.focus-deadline{order:-1}
 body.has-team[data-view=dashboard] .overview-decision-previews .overview-preview{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-content:start;align-items:center}
 body.has-team[data-view=dashboard] .overview-decision-previews .overview-preview>*{grid-column:1/-1;min-width:0}
 body.has-team[data-view=dashboard] .overview-decision-previews .overview-preview>h3{grid-column:1;grid-row:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body.has-team[data-view=dashboard] .overview-decision-previews .overview-preview>.btn{grid-column:2;grid-row:1;position:static!important;font-size:10px!important;padding:2px 7px!important;white-space:nowrap}
+body.has-team[data-view=dashboard] .overview-decision-previews .overview-preview>.btn{grid-column:2;grid-row:1;position:static!important;font-size:11px!important;padding:2px 7px!important;white-space:nowrap}
 /* Player News filters stay on one line */
 body.has-team[data-view=dashboard] .player-news-filters{display:flex!important;flex-wrap:nowrap!important;gap:0!important;padding:6px 8px!important;overflow:hidden}
 body.has-team[data-view=dashboard] .player-news-filters button{flex:1 1 auto;min-width:0;padding:4px 6px!important;white-space:nowrap;font-size:11px!important}
@@ -208,7 +208,7 @@ body.side-collapsed .app-side-system button{padding:6px 0}
 .overview-controls .focus-deadline{display:flex!important;align-items:center;gap:14px;align-self:stretch;height:auto!important;min-height:0!important;margin:0!important;padding:0 14px!important;flex:none;width:auto!important;border-radius:12px;box-sizing:border-box}
 .overview-controls .focus-deadline>*{margin:0!important;grid-column:auto!important;grid-row:auto!important;white-space:nowrap}
 .overview-controls .focus-deadline :is(p,small){display:none!important}
-.overview-controls .focus-deadline .focus-kicker,.overview-controls .focus-deadline .eyebrow{font-size:10px}
+.overview-controls .focus-deadline .focus-kicker,.overview-controls .focus-deadline .eyebrow{font-size:11px}
 body.has-team[data-view=dashboard] .focus-grid{grid-template-rows:repeat(2,minmax(0,1fr))}
 
 .overview-controls .focus-deadline>div{display:flex;align-items:center;gap:10px;min-width:0}

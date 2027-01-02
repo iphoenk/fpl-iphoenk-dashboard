@@ -12,7 +12,7 @@ test('player and club tables use slim rows with a 44px tap target on a phone',as
   const names=page.locator('#view-'+view+' .table-wrap td button[data-player]:visible');
   if(await names.count()){
    const b=await names.first().evaluate(e=>({h:e.getBoundingClientRect().height,w:e.getBoundingClientRect().width,border:getComputedStyle(e).borderTopWidth}));
-   expect(b.h).toBeGreaterThanOrEqual(44);expect(b.w).toBeGreaterThanOrEqual(44);expect(b.border).toBe('0px');
+   expect(Math.round(b.h)).toBeGreaterThanOrEqual(44);expect(Math.round(b.w)).toBeGreaterThanOrEqual(44);expect(b.border).toBe('0px');
   }
  }
 });

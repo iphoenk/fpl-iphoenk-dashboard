@@ -54,7 +54,7 @@
     margin:0!important;
     padding:4px 5px!important;
     border-radius:6px!important;
-    font-size:10px!important;
+    font-size:11px!important;
     line-height:1!important;
     background:color-mix(in srgb,var(--lime) 12%,var(--panel))!important;
     color:var(--text)!important;
@@ -75,7 +75,7 @@
   }
   body.has-team[data-view=dashboard] #dashboardOverview .dashboard-pos-tabs button>small {
     margin:0!important;
-    font-size:10px!important;
+    font-size:11px!important;
     color:var(--muted)!important;
     font-variant-numeric:tabular-nums;
   }
@@ -170,7 +170,7 @@
     white-space:normal!important;
     overflow:visible!important;
     text-overflow:clip!important;
-    font-size:17px!important;
+    font-size:16px!important;
     line-height:1.4!important;
     font-variant-numeric:tabular-nums;
     overflow-wrap:anywhere;

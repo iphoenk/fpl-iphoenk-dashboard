@@ -26,7 +26,7 @@
 .gwp-routes{display:flex;gap:10px;margin:14px 0}
 .gwp-routes button{flex:1;min-width:0;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:3px}
 .gwp-routes button[aria-pressed="true"]{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
-.gwp-routes strong{font-size:15px}
+.gwp-routes strong{font-size:14px}
 .gwp-routes span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .gwp-routes em{font-size:12px;font-style:normal;font-weight:700;color:var(--lime)}
 .gwp-step{padding:18px 0;border-top:1px solid var(--line)}
@@ -61,7 +61,7 @@
 @media(max-width:520px){
  #view-gwplan .panel-body{padding:14px}
  .gwp-strength{gap:16px}
- .gwp-ring{width:104px;height:104px}.gwp-ring strong{font-size:34px}
+ .gwp-ring{width:104px;height:104px}.gwp-ring strong{font-size:32px}
  .gwp-routes{gap:8px}.gwp-routes button{padding:10px}
  .gwp-bench button,.gwp-captains button{padding:8px}
  .gwp-bench strong,.gwp-captains strong{font-size:12px}
