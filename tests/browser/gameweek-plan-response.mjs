@@ -5,7 +5,7 @@ import {createPublicDecisionService} from '../../multiuser-decision-server.mjs';
 import {ENTRY_ID} from './harness.mjs';
 const read=name=>JSON.parse(readFileSync(new URL('./fixtures/'+name,import.meta.url),'utf8'));
 const NOW=Date.parse('2026-10-25T06:00:00Z');
-export async function planResponse({stale=false,picksPatch=null}={}){
+export async function planResponse({stale=false,picksPatch=null,freeHit=false}={}){
  const bootstrap=read('bootstrap-static.json'),picks=read('picks.json'),histories=read('league-9477-history.json');
  picksPatch?.(picks);
  const gw=bootstrap.events.find(e=>e.is_next).id;
@@ -16,7 +16,12 @@ export async function planResponse({stale=false,picksPatch=null}={}){
  const fetcher=async url=>{
   const path=new URL(url).pathname;
   if(path.endsWith('/bootstrap-static/'))return Response.json(bootstrap);
-  if(path.endsWith('/picks/'))return Response.json(picks);
+  if(path.endsWith('/picks/')){
+   // Free Hit: the published team is another manager's, the week before holds the real squad.
+   const event=Number(path.match(/event\/(\d+)/)[1]),published=bootstrap.events.filter(e=>Date.parse(e.deadline_time)<=NOW).at(-1).id;
+   if(freeHit&&event===published)return Response.json({...Object.values(read('league-9477-picks.json')).find(p=>p.picks.some(x=>!picks.picks.some(y=>y.element===x.element))),active_chip:'freehit'});
+   return Response.json(picks);
+  }
   if(path.endsWith('/history/'))return Response.json(histories[ENTRY_ID]||Object.values(histories)[0]);
   if(path.endsWith('/entry/'+ENTRY_ID+'/'))return Response.json(read('entry.json'));
   if(path.endsWith('/meta.json'))return Response.json(meta);
