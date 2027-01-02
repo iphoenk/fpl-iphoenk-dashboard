@@ -38,7 +38,7 @@ test('hostile FPL text never becomes markup or script on any page',async({page})
 });
 
 test('the page policy blocks an injected script, allows our own and reports nothing in normal use',async({page})=>{
- const blocked=[];page.on('console',m=>{if(/Content Security Policy/i.test(m.text())&&!/static\.sky\.it/.test(m.text()))blocked.push(m.text());});
+ const blocked=[];page.on('console',m=>{if(/Content Security Policy/i.test(m.text()))blocked.push(m.text());});
  await openOverview(page,{width:1280});
  for(const view of VIEWS){await page.evaluate(v=>{location.hash='#'+v;},view);await page.waitForTimeout(250);}
  expect(blocked).toEqual([]);

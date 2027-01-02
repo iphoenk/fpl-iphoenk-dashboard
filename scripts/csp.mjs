@@ -7,7 +7,7 @@ export function withCsp(source){
  const html=source.replace(/\r\n?/g,'\n');
  const hashes=[...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m=>"'sha256-"+createHash('sha256').update(m[1]).digest('base64')+"'");
  if(!hashes.length)throw new Error('No inline script found for the content policy');
- const policy=["default-src 'self'","script-src "+hashes.join(' '),"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src https://fonts.gstatic.com","img-src 'self' data: https://resources.premierleague.com","connect-src 'self'","object-src 'none'","base-uri 'none'","form-action 'self'"].join('; ');
+ const policy=["default-src 'self'","script-src "+hashes.join(' '),"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com","font-src https://fonts.gstatic.com","img-src 'self' data: https://resources.premierleague.com https://static.sky.it","connect-src 'self'","object-src 'none'","base-uri 'none'","form-action 'self'"].join('; ');
  const mark='<meta charset="utf-8">';
  if(html.split(mark).length!==2)throw new Error('Charset tag not found once');
  return html.replace(mark,()=>mark+'<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
