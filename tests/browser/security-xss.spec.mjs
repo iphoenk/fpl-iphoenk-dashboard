@@ -50,3 +50,11 @@ test('a loaded player photo replaces the shirt without an inline handler',async(
  await openOverview(page,{width:1280});
  await expect(page.locator('.decision-pitch img.loaded').first()).toBeAttached();
 });
+
+test('Model Insights never prints "undefined" when a model has no published details',async({page})=>{
+ await openOverview(page,{width:1280});
+ await page.route('**/api/model/bundle*',async route=>{await route.fulfill({json:{manifest:{default_model:'x',models:[{id:'x',name:'Test model'}]},players:{}}});});
+ await page.goto('/?bare#modelinsights');
+ await expect(page.locator('#view-modelinsights')).toContainText('Test model',{timeout:20000});
+ await expect(page.locator('#view-modelinsights')).not.toContainText('undefined');
+});
