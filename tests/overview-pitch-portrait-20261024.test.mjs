@@ -30,7 +30,7 @@ test('Current Team photo and captain/vice labels remain readable and distinct',(
   const captain=renderCard({is_captain:true,multiplier:2});
   const vice=renderCard({is_vice_captain:true});
   assert.match(captain,/<span class="player-portrait-frame"><img class="player-portrait"/);
-  assert.match(captain,/onload="this.classList.add/);
+  assert.match(captain,/data-player-photo="/);assert.doesNotMatch(captain,/onload=/);
   assert.doesNotMatch(captain,/onerror="this.parentElement.classList.add/);
   assert.match(captain,/class="cap cap-captain" aria-label="Captain">C<\/span>/);
   assert.match(vice,/class="cap cap-vice" aria-label="Vice-captain">VC<\/span>/);
