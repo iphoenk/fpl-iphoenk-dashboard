@@ -121,7 +121,7 @@ function chipAdvice(own,states,gw){
  return {recommended:pick?.name??null,options,
   expiring:Object.entries(states).filter(([,s])=>s.last_chance).map(([name])=>name)};
 }
-export function gameweekPlan({decision,bootstrap,picks,history,snapshot,freeTransfers=null,now=Date.now()}){
+export function gameweekPlan({decision,bootstrap,picks,history,snapshot,freeTransfers=null,now=Date.now(),freeHitRestored=false}){
  const unavailable=reason=>({contract:GAMEWEEK_PLAN_CONTRACT,status:'unavailable',reason});
  const gw=Number(decision?.planning_gw);
  if(!['ready','partial'].includes(decision?.status)||!decision?.scenarios?.A||!Number.isInteger(gw))return unavailable('DECISION_UNAVAILABLE');
@@ -164,5 +164,5 @@ export function gameweekPlan({decision,bootstrap,picks,history,snapshot,freeTran
   projection_basis:basis,recommended:best||'A',scenarios,players,chips:states,
   free_transfers:ft,hit_basis:ft===null?'ASSUMES_ONE_FREE_TRANSFER':'PUBLISHED_HISTORY_FREE_TRANSFERS',
   strength_status:refs?'READY':'REFERENCE_UNAVAILABLE',rules:PLAN_RULES,weights:STRENGTH_WEIGHTS,
-  warnings:picks?.active_chip==='freehit'?['FREE_HIT_SQUAD_PUBLISHED']:[]};
+  warnings:freeHitRestored?['FREE_HIT_SQUAD_RESTORED']:picks?.active_chip==='freehit'?['FREE_HIT_SQUAD_PUBLISHED']:[]};
 }

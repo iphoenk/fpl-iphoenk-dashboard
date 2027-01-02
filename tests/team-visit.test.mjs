@@ -41,13 +41,25 @@ test('team loader accepts a matching ID even when entryId() yields a string and 
 });
 test('fetchTeam() itself accepts a matching numeric API id against a string requested id (regression for 80a07c1 type-coercion bug)',async()=>{
  const source=readFileSync(new URL('../ui.js',import.meta.url),'utf8');
- const fn=source.slice(source.indexOf('async function fetchTeam('),source.indexOf('async function loadTeam('));
+ const fn=source.slice(source.indexOf('function planningPicks('),source.indexOf('async function loadTeam('));
  const calls=[];
  const c=vm.createContext({api:async path=>{calls.push(path);return path.startsWith('entry/')&&path.includes('/event/')?{picks:[]}:{id:3462711};}});
  vm.runInContext(fn,c);
  const result=await c.fetchTeam('3462711',8);
  assert.equal(result.entry.id,3462711);
  assert.equal(calls.some(p=>p.includes('identity_retry')),false);
+});
+test('a Free Hit squad is replaced by the restored squad for planning, and stays empty when that is unknown',async()=>{
+ const source=readFileSync(new URL('../ui.js',import.meta.url),'utf8');
+ const fn=source.slice(source.indexOf('function planningPicks('),source.indexOf('async function loadTeam('));
+ const squad=base=>Array.from({length:15},(_,i)=>({element:base+i,position:i+1}));
+ for(const known of [true,false]){
+  const c=vm.createContext({state:{},api:async path=>{const gw=Number(path.match(/event\/(\d+)/)?.[1]);if(!gw)return {id:5};if(gw===19)return {active_chip:'freehit',picks:squad(100)};if(gw===18&&known)return {active_chip:null,picks:squad(1)};throw new Error('down');}});
+  vm.runInContext(fn,c);
+  const {picks}=await c.fetchTeam(5,19);
+  assert.equal(picks.picks[0].element,100);
+  assert.deepEqual([...c.planningPicks(picks)].map(p=>p.element),known?squad(1).map(p=>p.element):[]);
+ }
 });
 test('league table keeps the You badge on the saved home team while visiting a rival and marks the visited team Viewing',async()=>{
  const source=readFileSync(new URL('../ui.js',import.meta.url),'utf8');

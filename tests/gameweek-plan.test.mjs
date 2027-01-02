@@ -29,9 +29,13 @@ test('stale model falls back to one official gameweek and leaves start probabili
  assert.equal(p.scenarios.A.strength.components.start_security,null);
  assert.deepEqual(p.scenarios.A.strength.excluded_components,['start_security']);
 });
-test('published Free Hit squad is flagged',async()=>{
- const p=(await planResponse({picksPatch:x=>{x.active_chip='freehit';}})).gameweek_plan;
- assert.deepEqual(p.warnings,['FREE_HIT_SQUAD_PUBLISHED']);
+test('after a Free Hit the plan and every scenario use the restored squad',async()=>{
+ const normal=await planResponse(),fh=await planResponse({freeHit:true});
+ assert.deepEqual(fh.gameweek_plan.warnings,['FREE_HIT_SQUAD_RESTORED']);
+ assert.deepEqual(fh.team_state.squad.map(p=>p.element),normal.team_state.squad.map(p=>p.element));
+ assert.deepEqual(fh.scenarios.A.starting_xi,normal.scenarios.A.starting_xi);
+ assert.equal(fh.team_state.free_hit_restored,true);
+ assert.equal(fh.team_state.squad_gameweek,fh.team_state.published_squad_gameweek-1);
 });
 test('chips: windows, use in the other half, last chance and unknown history',()=>{
  const chips=[{name:'bboost',start_event:1,stop_event:19},{name:'bboost',start_event:20,stop_event:38},{name:'3xc',start_event:1,stop_event:19}];

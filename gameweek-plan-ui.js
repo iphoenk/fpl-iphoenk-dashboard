@@ -100,7 +100,7 @@
   const routes=['A','B','C'].filter(k=>p.scenarios[k]).map(k=>{const r=p.scenarios[k];
    return '<button type="button" data-gwp-route="'+k+'" aria-pressed="'+(k===key)+'"><strong>'+routeLabel(r.transfers)+'</strong><span>'+(r.transfers?signed(r.estimated_net_gain)+' xP':'Roll it')+(r.strength?' · score '+r.strength.score:'')+'</span>'+(k===p.recommended?'<em>Suggested</em>':'')+'</button>';}).join('');
   const stale=p.horizon<PLAN_HORIZON?'<p class="gwp-alert">The '+PLAN_HORIZON+'-week model is out of date, so this plan only looks at GW '+p.planning_gw+' using official FPL projections.</p>':'';
-  const freeHit=p.warnings.includes('FREE_HIT_SQUAD_PUBLISHED')?'<p class="gwp-alert">Your published squad was a Free Hit team. FPL has restored your earlier squad, so this plan may not match it.</p>':'';
+  const freeHit=p.warnings.includes('FREE_HIT_SQUAD_RESTORED')?'<p class="gwp-note">You played Free Hit last gameweek. This plan uses the squad FPL restores for GW'+esc(p.planning_gw)+'.</p>':p.warnings.includes('FREE_HIT_SQUAD_PUBLISHED')?'<p class="gwp-alert">Your published squad was a Free Hit team. FPL has restored your earlier squad, so this plan may not match it.</p>':'';
   target.innerHTML=stale+freeHit+strengthCard(p,key,s)+
    '<div class="gwp-routes" role="group" aria-label="Transfer route">'+routes+'</div>'+
    panel('Your GW '+p.planning_gw+' plan','<div class="gwp-steps">'+transferStep(p,key,s,is('transfers'))+chipStep(p,s,is('chip'))+lineupStep(p,s,is('lineup'))+captainStep(p,s,is('captain'))+'</div>'+

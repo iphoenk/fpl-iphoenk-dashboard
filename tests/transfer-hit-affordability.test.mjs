@@ -17,7 +17,7 @@ function make({picks,players,ext={},gw=10,next=10,api,entryId=1}={}){
   fmt:(n,d=1)=>Number(n).toFixed(d),esc:s=>String(s??'').replace(/[&<>"']/g,''),money:t=>'£'+(t/10).toFixed(1)+'m',
   numberOrNull:v=>{const n=Number(v);return v==null||!Number.isFinite(n)?null:n;},
   panel:(title,body,foot='')=>'<section data-title="'+title+'">'+body+'<footer>'+foot+'</footer></section>',emptyState:t=>'<div class="empty">'+t+'</div>',
-  ownIds:()=>new Set(picks?.picks.map(p=>p.element)||[]),allPlayers:()=>players,candidatePlayers:()=>players,
+  planningPicks:()=>picks?.picks||[],ownIds:()=>new Set(picks?.picks.map(p=>p.element)||[]),allPlayers:()=>players,candidatePlayers:()=>players,
   projectedAt:p=>p.xp??null,playerPhoto:()=>'',fixturePills:()=>'',api:api||(async()=>{throw new Error('no api');})
  };
  vm.createContext(sandbox);

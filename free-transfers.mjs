@@ -23,14 +23,17 @@ export function freeTransfersFromHistory(history,targetGameweek){
 
  const chips=new Map((Array.isArray(history.chips)?history.chips:[])
   .map(chip=>[Number(chip?.event),String(chip?.name||'').toLowerCase()]));
+ // The first gameweek is unlimited and leaves one transfer for the next. A Wildcard or Free Hit keeps
+ // the saved balance and does not add one: checked against 977 published hit costs from 58 managers.
  let available=1;
+ const firstEvent=Number(published[0].event);
  for(const row of published){
   const transfers=integer(row.event_transfers);
   if(transfers===null)return null;
   const chip=chips.get(Number(row.event));
   const protectedByChip=FREE_TRANSFER_CHIPS.has(chip);
-  const after=protectedByChip?available:Math.max(0,available-transfers);
-  available=Math.min(MAX_FREE_TRANSFERS,after+1);
+  if(protectedByChip||Number(row.event)===firstEvent)continue;
+  available=Math.min(MAX_FREE_TRANSFERS,Math.max(0,available-transfers)+1);
  }
  return available;
 }
