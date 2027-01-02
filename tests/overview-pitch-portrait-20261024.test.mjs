@@ -30,7 +30,7 @@ test('Current Team photo and captain/vice labels remain readable and distinct',(
   const captain=renderCard({is_captain:true,multiplier:2});
   const vice=renderCard({is_vice_captain:true});
   assert.match(captain,/<span class="player-portrait-frame"><img class="player-portrait"/);
-  assert.match(captain,/onload="this.classList.add/);
+  assert.match(captain,/data-player-photo="/);assert.doesNotMatch(captain,/onload=/);
   assert.doesNotMatch(captain,/onerror="this.parentElement.classList.add/);
   assert.match(captain,/class="cap cap-captain" aria-label="Captain">C<\/span>/);
   assert.match(vice,/class="cap cap-vice" aria-label="Vice-captain">VC<\/span>/);
@@ -96,6 +96,6 @@ test('bench uses same XI-size head-and-shoulders crop, with badge overlay rather
  assert.match(styles,/@media\(max-width:767px\)/);
  assert.match(styles,/width:min\(100%,70px\)!important;height:clamp\(50px,15vw,69px\)!important/);
  assert.match(styles,/transform:scale\(1\.32\)!important/);
- assert.match(styles,/font-size:clamp\(9px,2\.4vw,11px\)!important/);
+ assert.match(styles,/font-size:clamp\(10px,2\.4vw,11px\)!important/);
  assert.match(stylesheet,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)!important/);
 });

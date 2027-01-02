@@ -3,6 +3,7 @@
 import {publicDecision} from './multiuser-decision.mjs';
 import {multiGwDecision} from './multiuser-horizon.mjs';
 import {freeTransferEvidence} from './free-transfers.mjs';
+import {gameweekPlan} from './gameweek-plan.mjs';
 import {fetchCanonicalDecision,toDashboardDecision} from './v12-canonical-adapter.mjs';
 const ROOT='https://fantasy.premierleague.com/api/';
 const V6='https://raw.githubusercontent.com/iphoenk/FPL-iphoenk-engine/runtime-data-v6/data/v6/';
@@ -93,7 +94,7 @@ export function createPublicDecisionService({
   }
   return {meta:m.value,players:p.value};
  }
-function canonicalTeamState({entry,picks,history,bootstrap,planningGw,publishedGw,requestedId}){
+function canonicalTeamState({entry,picks,published,squadGw,history,bootstrap,planningGw,publishedGw,requestedId}){
   const captain=(picks?.picks||[]).find(p=>p.is_captain||Number(p.multiplier)>1);
   const vice=(picks?.picks||[]).find(p=>p.is_vice_captain);
  const ftEvidence=freeTransferEvidence(history,planningGw,entry);
@@ -104,16 +105,18 @@ function canonicalTeamState({entry,picks,history,bootstrap,planningGw,publishedG
    manager_name:[entry.player_first_name,entry.player_last_name].filter(Boolean).join(' ')||null,
    planning_gameweek:Number(planningGw),
    published_squad_gameweek:Number(publishedGw),
+   squad_gameweek:Number(squadGw),
+   free_hit_restored:Number(squadGw)!==Number(publishedGw),
    total_points:number(entry.summary_overall_points),
    overall_rank:number(entry.summary_overall_rank),
    bank:number(picks.entry_history?.bank),
    team_value:number(picks.entry_history?.value),
-   gameweek_points:number(picks.entry_history?.points),
-   gameweek_rank:number(picks.entry_history?.rank),
+   gameweek_points:number(published.entry_history?.points),
+   gameweek_rank:number(published.entry_history?.rank),
    rank_change:null,
    free_transfers:ftEvidence?.value??null,
    free_transfer_evidence:ftEvidence,
-   transfer_cost:number(picks.entry_history?.event_transfers_cost),
+   transfer_cost:number(published.entry_history?.event_transfers_cost),
    captain_id:captain?Number(captain.element):null,
    vice_captain_id:vice?Number(vice.element):null,
    squad:(picks.picks||[]).map(p=>({element:Number(p.element),position:Number(p.position),multiplier:Number(p.multiplier||1),is_captain:Boolean(p.is_captain),is_vice_captain:Boolean(p.is_vice_captain)})),
@@ -128,13 +131,21 @@ function canonicalTeamState({entry,picks,history,bootstrap,planningGw,publishedG
   // Public squad is readable only after the preceding FPL deadline.
   const pub=data.events.filter(x=>Date.parse(x.deadline_time)<=clock()).sort((a,b)=>b.id-a.id)[0];
   if(!upcoming?.id||!pub?.id)throw Error('GW_UNAVAILABLE');
-  const [entry,picks,history]=await Promise.all([
+  const [entry,published,history]=await Promise.all([
    official('entry/'+id+'/',90000,1000000),
    official('entry/'+id+'/event/'+pub.id+'/picks/',120000,1000000),
    official('entry/'+id+'/history/',90000,1000000)
   ]);
-  if(Number(entry?.id)!==id||!Array.isArray(picks?.picks)||picks.picks.length!==15)throw Error('BAD_OFFICIAL_ENTRY');
-  const teamState=canonicalTeamState({entry,picks,history,bootstrap:data,planningGw:upcoming.id,publishedGw:pub.id,requestedId:id});
+  if(Number(entry?.id)!==id||!Array.isArray(published?.picks)||published.picks.length!==15)throw Error('BAD_OFFICIAL_ENTRY');
+  // A Free Hit squad lasts one gameweek. FPL then restores the previous one, so plan from that.
+  let picks=published,squadGw=pub.id;
+  if(published.active_chip==='freehit'&&upcoming.id>pub.id){
+   squadGw=pub.id-1;
+   picks=await official('entry/'+id+'/event/'+squadGw+'/picks/',120000,1000000);
+   if(!Array.isArray(picks?.picks)||picks.picks.length!==15)throw Error('BAD_OFFICIAL_ENTRY');
+  }
+  const freeHitRestored=squadGw!==pub.id;
+  const teamState=canonicalTeamState({entry,picks,published,squadGw,history,bootstrap:data,planningGw:upcoming.id,publishedGw:pub.id,requestedId:id});
   const canonical=await fetchCanonicalDecision({fetcher,baseUrl:canonicalBaseUrl,entryId:id,horizon,timeoutMs});
   if(canonical.status==='READY'){
    const canonicalDecision=toDashboardDecision(canonical.data);
@@ -147,7 +158,11 @@ function canonicalTeamState({entry,picks,history,bootstrap,planningGw,publishedG
   const enhanced=multiGwDecision({entry,picks,bootstrap:data,planningGw:upcoming.id,snapshot,horizon,now:clock()});
   const decision=enhanced||publicDecision({entry,picks,bootstrap:data,planningGw:upcoming.id});
   const sourceMode=enhanced?'SHARED_MULTIGW_SNAPSHOT':'OFFICIAL_ONE_GW_FALLBACK';
-  return {...decision,generated_at:new Date(clock()).toISOString(),
+  // Additive view of the same scenarios. A plan failure must never take the advisory down.
+  let plan;
+  try{plan=gameweekPlan({decision,bootstrap:data,picks,freeHitRestored,history,snapshot,freeTransfers:teamState.free_transfers,now:clock()});}
+  catch{plan={contract:'PUBLIC_GAMEWEEK_PLAN_V1',status:'unavailable',reason:'PLAN_FAILED'};}
+  return {...decision,gameweek_plan:plan,generated_at:new Date(clock()).toISOString(),
    team_state:teamState,
    source:{provider:'Official FPL',entry_id:id,published_gw:pub.id,planning_gw:upcoming.id,v6,model_mode:sourceMode},
    concurrency:{mode:'SHARED_INSTANCE_BOUNDED',monte_carlo:'DISABLED'}};

@@ -1,0 +1,36 @@
+/* Compact data tables: one slim row per player, name without a box, like the official FPL list.
+   The name button stays 44px high and sits behind the small position line, so the tap area is unchanged. */
+.table-wrap .player-label{gap:8px;min-width:0}
+.table-wrap .player-label>.club-badge{width:26px;height:26px;flex:none}
+.table-wrap .player-label>div{min-width:0}
+.table-wrap td button.btn.small.ghost[data-player]{display:block;border:0!important;background:none!important;box-shadow:none!important;min-width:44px;min-height:44px!important;padding:0!important;text-align:left;font-size:13px;line-height:18px;color:var(--text)!important;white-space:nowrap!important}
+.table-wrap td button.btn.small.ghost[data-player]:hover{text-decoration:underline}
+.table-wrap .player-label button.btn.small.ghost[data-player]{padding:4px 0 22px!important;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.table-wrap .player-label small{margin:-21px 0 0;height:17px;line-height:15px;font-size:11px;white-space:nowrap;position:relative;pointer-events:none}
+.table-wrap :is(.player-label,td>button[data-player]){margin-block:0}
+.page-view .table-wrap table:not(.bubble-table) :is(th,td){padding:2px 8px!important}
+.page-view .table-wrap table:not(.bubble-table) th{padding-block:8px!important}
+.page-view .table-wrap tbody td{height:44px;box-sizing:border-box}
+/* Fixture grids: opponent and difficulty share one line. */
+.page-view .table-wrap .heat{padding:4px 6px;line-height:1.5;min-width:64px;white-space:nowrap}
+.page-view .table-wrap .heat small{display:inline;margin-left:5px;font-weight:500}
+.page-view .table-wrap td .heat+.heat{margin-top:2px}
+/* League table: team and manager on two tight lines. */
+.page-view .table-wrap td.team-name{line-height:1.35}
+.page-view .table-wrap td.team-name small{margin-top:1px;line-height:1.35}
+@media(max-width:767px){
+ /* Keep the player in view while the numbers scroll, as FPL does. */
+ .page-view .table-wrap table:not(.bubble-table):has(td:first-child .player-label,td:first-child>button[data-player]) :is(th,td):first-child{position:sticky;left:0;z-index:2;background-color:var(--panel);box-shadow:1px 0 0 var(--line)}
+ .page-view .table-wrap table:not(.bubble-table):has(td:first-child .player-label,td:first-child>button[data-player]) th{background:var(--panel)}
+ .page-view .table-wrap table:has(.player-label) th{white-space:normal;line-height:1.3}
+ .table-wrap .player-label button.btn.small.ghost[data-player]{max-width:112px}
+}
+@media(max-width:700px){
+ /* Watchlist search: player, price and the save button on one row. */
+ #watchSearchResults .table-wrap tbody tr{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:2px 0;border-color:var(--line)}
+ #watchSearchResults .table-wrap tbody td{height:auto;padding:0!important}
+ #watchSearchResults .table-wrap td:first-child,#watchSearchResults .table-wrap td:last-child{grid-column:auto;position:static;box-shadow:none}
+ #watchSearchResults .table-wrap td:nth-child(2){display:none}
+ #watchSearchResults .table-wrap td:nth-child(3):before{content:none}
+ #watchSearchResults .table-wrap td:last-child .btn{width:auto;min-height:44px;padding:0 4px;font-size:11px;white-space:nowrap;border:0;background:none;box-shadow:none;color:var(--lime)}
+}

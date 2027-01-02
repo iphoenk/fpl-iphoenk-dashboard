@@ -18,7 +18,7 @@ const art=(headline,players)=>({headline,date:'2026-10-25',url:'https://example.
 async function addToCompare(page,ids){
   for(const id of ids){await page.selectOption('#comparePlayerSelect',String(id));await page.click('#addComparePlayer');}
 }
-const fmt2=v=>v.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2}); // same locale as the app's fmt()
+const fmt2=v=>v.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}); // same locale as the app's fmt()
 const avgFdr=(teamId,from,to,venue)=>{
   const d=fixtures.filter(f=>f.event>=from&&f.event<=to&&(f.team_h===teamId||f.team_a===teamId)).filter(f=>venue==='home'?f.team_h===teamId:venue==='away'?f.team_a===teamId:true).map(f=>f.team_h===teamId?f.team_h_difficulty:f.team_a_difficulty);
   return d.length?d.reduce((a,b)=>a+b,0)/d.length:null;

@@ -1,0 +1,70 @@
+/* Gameweek Plan. Colours come from the BARATAYUDA X tokens, so both themes follow. */
+#view-gwplan .panel-body{padding:18px}
+#view-gwplan button{font-family:inherit}
+#view-gwplan :is(button,a,input,summary):focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+#view-gwplan p{margin:0}
+.gwp-strength{display:grid;grid-template-columns:auto minmax(180px,1fr) minmax(240px,1.2fr);gap:24px;align-items:center}
+.gwp-ring{width:128px;height:128px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text);background:radial-gradient(closest-side,var(--panel) 83%,transparent 84%),conic-gradient(var(--lime) calc(var(--gwp)*1%),var(--line) 0)}
+.gwp-ring strong{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.gwp-ring span{font-size:12px;color:var(--muted);margin-top:4px}
+.gwp-verdict>strong{font-size:22px;color:var(--text)}
+.gwp-verdict em{font-size:14px;font-style:normal;color:var(--green)}
+.gwp-verdict p{font-size:14px;line-height:1.5;color:var(--muted);margin-top:6px}
+.gwp-bars,.gwp-weak ul,.gwp-moves,.gwp-chips,.gwp-captains,.gwp-bench{list-style:none;margin:0;padding:0}
+.gwp-bars{display:grid;gap:10px}
+.gwp-bars li{display:grid;grid-template-columns:104px 1fr 32px;gap:10px;align-items:center;font-size:13px;color:var(--text)}
+.gwp-bars i{height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.gwp-bars b{display:block;height:100%;background:var(--lime);border-radius:4px}
+.gwp-bars strong{text-align:right;font-variant-numeric:tabular-nums}
+.gwp-weak{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.gwp-weak h3{font-size:14px;margin:0 0 8px;color:var(--text)}
+.gwp-weak li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.gwp-weak button,.gwp-link{background:none;border:0;padding:8px 0;min-height:36px;font-size:13px;font-weight:700;color:var(--lime);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.gwp-how{margin-top:14px;font-size:13px;color:var(--muted)}
+.gwp-how summary{cursor:pointer;padding:8px 0}
+.gwp-how p{line-height:1.6;max-width:70ch}
+.gwp-routes{display:flex;gap:10px;margin:14px 0}
+.gwp-routes button{flex:1;min-width:0;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.gwp-routes button[aria-pressed="true"]{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.gwp-routes strong{font-size:14px}
+.gwp-routes span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gwp-routes em{font-size:12px;font-style:normal;font-weight:700;color:var(--lime)}
+.gwp-step{padding:18px 0;border-top:1px solid var(--line)}
+.gwp-step:first-child{border-top:0;padding-top:0}
+.gwp-step>header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:12px}
+.gwp-step h3{font-size:16px;margin:0 0 4px;color:var(--text)}
+.gwp-step header p{font-size:14px;line-height:1.5;color:var(--text)}
+.gwp-step.is-done h3{color:var(--green)}
+.gwp-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;color:var(--muted);cursor:pointer;flex:none}
+.gwp-check input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--lime)}
+#view-gwplan .gwp-note{font-size:13px;line-height:1.6;color:var(--muted);margin-top:10px}
+#view-gwplan .gwp-alert{font-size:13px;line-height:1.5;color:var(--text);border:1px solid var(--orange);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+.gwp-moves{display:grid;gap:8px}
+.gwp-moves li{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.gwp-moves i{font-style:normal;color:var(--muted)}
+.gwp-moves button,.gwp-captains button,.gwp-bench button{width:100%;min-width:0;text-align:left;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.gwp-moves strong,.gwp-captains strong,.gwp-bench strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gwp-moves small,.gwp-moves span,.gwp-captains span,.gwp-bench span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gwp-chips{display:grid;gap:8px}
+.gwp-chips li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--text)}
+.gwp-chips div{display:flex;gap:8px}
+.gwp-chips b{min-width:64px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px;font-variant-numeric:tabular-nums}
+.gwp-chips b.best{border-color:var(--lime)}
+.gwp-chips small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.gwp-pitch{max-width:640px;margin:0 auto}
+.gwp-bench{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;margin:10px auto 0!important}
+.gwp-captains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gwp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.gwp-actions .btn{min-height:44px;display:inline-flex;align-items:center}
+#view-gwplan .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.gwp-strength{grid-template-columns:auto 1fr}.gwp-bars{grid-column:1/-1}}
+@media(max-width:520px){
+ #view-gwplan .panel-body{padding:14px}
+ .gwp-strength{gap:16px}
+ .gwp-ring{width:104px;height:104px}.gwp-ring strong{font-size:32px}
+ .gwp-routes{gap:8px}.gwp-routes button{padding:10px}
+ .gwp-bench button,.gwp-captains button{padding:8px}
+ .gwp-bench strong,.gwp-captains strong{font-size:12px}
+}
+/* availability.css shades every [data-player] button; inside a text list that reads as a broken link. */
+#view-gwplan .gwp-weak button{background:none!important;box-shadow:none!important}

@@ -13,8 +13,8 @@ test('floating bottom dock is a mobile-only upgrade with the existing five navig
   assert.doesNotMatch(css,/\.app-side\s*\{/);
 });
 test('premium dock retains green FPL palette, active capsule and works in both themes',()=>{
-  assert.match(css,/#16352d/i);
-  assert.match(css,/#075f43/i);
+  assert.match(css,/#087755/i);
+  assert.match(css,/#75e2b6/i);
   assert.match(css,/button\.active\s*\{/);
   assert.match(css,/html\[data-theme="dark"\]/);
   assert.match(css,/prefers-reduced-motion:reduce/);
@@ -22,8 +22,8 @@ test('premium dock retains green FPL palette, active capsule and works in both t
 test('home indicator and More sheet remain reachable above floating dock',()=>{
   assert.match(css,/bottom,0px/);
   assert.match(css,/mobile-more:not\(\.hidden\)/);
-  assert.match(css,/padding-bottom:calc\(124px \+ env\(safe-area-inset-bottom,0px\)\)!important/);
-  assert.match(css,/min-height:54px/);
+  assert.match(css,/padding-bottom:calc\(104px \+ env\(safe-area-inset-bottom,0px\)\)!important/);
+  assert.match(css,/min-height:48px/);
 });
 test('Vercel and Worker both load floating dock after decision-first styles',()=>{
   for(const path of ['scripts/build-vercel.mjs','scripts/build.mjs']){
